@@ -144,7 +144,7 @@ The interval covers only the spread that comes from drawing items. It says nothi
 
 ## Two prompts {#two-prompts}
 
-The team's proposed prompt is the change to measure. P1 is the baseline prompt. P2 keeps the same ground rules and changes the form of the reply: it asks the model to quote first the sentence its answer relies on, then give the answer, with the citation on each line. The question is whether the quote helps. Two pass rates over different items mostly measure the items, so the comparison has to pass the same items through both prompts. Each item then gets two verdicts, and the difference is taken item by item. That's a [paired comparison](#paired-comparisons).
+The team's proposed prompt is the change to measure, and how to build a variant like it is the subject of *Context Engineering*, which opens with [building a first context](https://rollingedition.com/context-engineering/s/build-the-first-context). P1 is the baseline prompt. P2 keeps the same ground rules and changes the form of the reply: it asks the model to quote first the sentence its answer relies on, then give the answer, with the citation on each line. The question is whether the quote helps. Two pass rates over different items mostly measure the items, so the comparison has to pass the same items through both prompts. Each item then gets two verdicts, and the difference is taken item by item. That's a [paired comparison](#paired-comparisons).
 
 Both prompts run over the same twenty items, and the output reports the difference with its interval.
 
