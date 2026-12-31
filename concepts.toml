@@ -15,6 +15,9 @@ definition = "A test set is a list of questions, each with the answer it should 
 section = "the-twenty-items"
 example = "twenty-questions"
 
+[concepts.relations]
+part-of = ["evaluation-frameworks/task"]
+
 [[concepts]]
 id = "answerable-item"
 term = "answerable item"
@@ -36,6 +39,7 @@ example = "twenty-questions"
 agrees = [{ book = "business-intelligence-with-agents", definition = "An unanswerable question, such as the cost of shipping, asks for data the warehouse doesn't hold, and the agent should say so." }]
 
 [concepts.relations]
+broader = ["item"]
 contrasts-with = ["answerable-item"]
 
 [[concepts]]
@@ -57,6 +61,9 @@ definition = "a twin: the same question asked about another version"
 section = "the-twenty-items"
 example = "twenty-questions"
 
+[concepts.relations]
+broader = ["version-dependent-item"]
+
 [[concepts]]
 id = "ambiguous-item"
 term = "ambiguous item"
@@ -76,6 +83,9 @@ definition = "A planted item was written to catch one particular mistake"
 section = "the-twenty-items"
 example = "twenty-questions"
 
+[concepts.relations]
+broader = ["item"]
+
 [[concepts]]
 id = "bm25"
 term = "BM25"
@@ -87,8 +97,9 @@ applies_to = ["bm25s"]
 wikidata = "Q2068750"
 
 [concepts.relations]
+broader = ["https://rollingedition.com/concepts/search-and-recommendation/lexical-retrieval"]
 implemented-by = [{ to = "bm25s", versions = ">=0.3" }]
-same-as = ["https://rollingedition.com/concepts/search-and-recommendation/bm25"]
+same-as = ["https://rollingedition.com/concepts/search-and-recommendation/bm25", "https://rollingedition.com/concepts/prompt-engineering/bm25"]
 
 [[concepts]]
 id = "recording"
@@ -118,6 +129,7 @@ section = "citations-in-code"
 example = "check-citations"
 
 [concepts.relations]
+measured-from = ["retrieval-augmented-generation/citation"]
 part-of = ["format-check"]
 
 [[concepts]]
@@ -129,6 +141,9 @@ definition = "When the docs don't answer a question, the assistant must reply wi
 section = "declines-in-code"
 example = "check-declines"
 
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/prompt-engineering/decline"]
+
 [[concepts]]
 id = "false-refusal"
 term = "false refusal"
@@ -139,6 +154,8 @@ example = "check-declines"
 agrees = [{ book = "business-intelligence-with-agents", definition = "A declined answer says it can't answer a question that has an answer." }]
 
 [concepts.relations]
+close-to = ["https://rollingedition.com/concepts/prompt-engineering/false-decline"]
+measured-from = ["decline-phrase"]
 contrasts-with = ["false-answer"]
 
 [[concepts]]
@@ -148,6 +165,10 @@ context = "llm-evaluation"
 definition = "a false answer is an unanswerable item answered."
 section = "declines-in-code"
 example = "check-declines"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/prompt-engineering/false-answer"]
+measured-from = ["decline-phrase"]
 
 [[concepts]]
 id = "judge"
@@ -171,6 +192,7 @@ section = "a-pass-rate-and-its-interval"
 example = "pass-rate-interval"
 
 [concepts.relations]
+measured-from = ["judge"]
 computed-from = ["item"]
 
 [[concepts]]
@@ -182,8 +204,10 @@ section = "a-pass-rate-and-its-interval"
 example = "pass-rate-interval"
 
 [concepts.relations]
+same-as = ["https://rollingedition.com/concepts/document-parsing/interval"]
+prerequisite-of = ["bonferroni-correction"]
 computed-from = ["pass-rate"]
-close-to = ["https://rollingedition.com/concepts/search-and-recommendation/confidence-interval"]
+close-to = ["https://rollingedition.com/concepts/search-and-recommendation/confidence-interval", "https://rollingedition.com/concepts/experimentation/confidence-interval", "https://rollingedition.com/concepts/llm-observability/interval"]
 
 [[concepts]]
 id = "percentile-bootstrap"
@@ -193,7 +217,8 @@ section = "a-pass-rate-and-its-interval"
 example = "pass-rate-interval"
 
 [concepts.relations]
-broader = ["interval"]
+close-to = ["https://rollingedition.com/concepts/model-evaluation/bootstrap-interval", "https://rollingedition.com/concepts/prompt-engineering/bootstrap-interval", "https://rollingedition.com/concepts/document-parsing/bootstrap"]
+broader = ["interval", "https://rollingedition.com/concepts/search-and-recommendation/bootstrap"]
 same-as = ["https://rollingedition.com/concepts/search-and-recommendation/percentile-interval"]
 
 [[concepts]]
@@ -204,8 +229,10 @@ section = "paired-comparisons"
 example = "paired-prompt-b"
 
 [concepts.relations]
-contrasts-with = ["unpaired-comparison"]
-close-to = ["https://rollingedition.com/concepts/search-and-recommendation/paired-test"]
+same-as = ["https://rollingedition.com/concepts/prompt-engineering/paired-comparison"]
+measured-from = ["llm-evaluation/baseline"]
+contrasts-with = ["unpaired-comparison", "https://rollingedition.com/concepts/experimentation/ab-test"]
+close-to = ["https://rollingedition.com/concepts/search-and-recommendation/paired-test", "https://rollingedition.com/concepts/llm-observability/paired-comparison", "https://rollingedition.com/concepts/model-evaluation/paired-comparison"]
 
 [[concepts]]
 id = "dev"
@@ -216,8 +243,9 @@ definition = "dev items, the split of the test set this book works with while it
 section = "read-the-outputs"
 
 [concepts.relations]
+prerequisite-of = ["variance-set"]
 part-of = ["test-set"]
-close-to = ["https://rollingedition.com/concepts/artificial-intelligence/validation-split"]
+close-to = ["https://rollingedition.com/concepts/artificial-intelligence/validation-split", "https://rollingedition.com/concepts/prompt-engineering/dev-split", "https://rollingedition.com/concepts/model-evaluation/dev-split"]
 
 [[concepts]]
 id = "baseline"
@@ -296,6 +324,9 @@ definition = "a reply with no defect got `ok`."
 section = "coding-the-failures"
 example = "tally-failure-modes"
 
+[concepts.relations]
+contrasts-with = ["failure-mode"]
+
 [[concepts]]
 id = "wrong-version-answer"
 term = "wrong-version answer"
@@ -314,7 +345,7 @@ definition = "A missed refusal answers an unanswerable item with content the doc
 section = "missed-refusals"
 
 [concepts.relations]
-broader = ["failure-mode"]
+broader = ["failure-mode", "false-answer"]
 
 [[concepts]]
 id = "check-candidate"
@@ -344,6 +375,7 @@ definition = "supporting sections, the parts of the docs that a correct answer r
 section = "what-a-test-set-is-for"
 
 [concepts.relations]
+close-to = ["https://rollingedition.com/concepts/prompt-engineering/gold-clause"]
 part-of = ["item"]
 
 [[concepts]]
@@ -375,6 +407,9 @@ definition = "Coverage asks which parts of the tool the set exercises."
 section = "kinds-and-coverage"
 example = "behaviour-coverage"
 
+[concepts.relations]
+measured-from = ["test-set"]
+
 [[concepts]]
 id = "false-premise"
 term = "false premise"
@@ -384,6 +419,7 @@ definition = "`false-premise`: the question asks about a flag or key that the as
 section = "planted-items"
 
 [concepts.relations]
+broader = ["unanswerable-item"]
 part-of = ["planted-item"]
 
 [[concepts]]
@@ -429,15 +465,20 @@ section = "dev-and-held-out"
 agrees = [{ book = "business-intelligence-with-agents", definition = "A held-out split is the usual defence: tune on one part, and score the other only when you report a result." }]
 
 [concepts.relations]
+close-to = ["https://rollingedition.com/concepts/document-parsing/held-out-set"]
 contrasts-with = ["dev"]
 part-of = ["test-set"]
-same-as = ["https://rollingedition.com/concepts/artificial-intelligence/test-split"]
+same-as = ["https://rollingedition.com/concepts/artificial-intelligence/test-split", "https://rollingedition.com/concepts/prompt-engineering/held-out", "https://rollingedition.com/concepts/model-evaluation/held-out-set"]
 
 [[concepts]]
 id = "stratified-split"
 term = "stratified"
 definition = "The split is stratified, so that each kind appears in both parts in about the same proportion."
 section = "dev-and-held-out"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/model-evaluation/stratified-folds"]
+computed-from = ["llm-evaluation/kind"]
 
 [[concepts]]
 id = "public-benchmark"
@@ -446,6 +487,10 @@ context = "llm-evaluation"
 definition = "A public benchmark is a set of questions and answers someone else published."
 section = "public-benchmarks"
 agrees = [{ book = "business-intelligence-with-agents", definition = "A public benchmark for text-to-SQL or data agents gives you questions, a database and a gold answer for each question, and a score that others have reported on the same set." }]
+
+[concepts.relations]
+contrasts-with = ["test-set"]
+prerequisite-of = ["contamination"]
 
 [[concepts]]
 id = "gsm8k"
@@ -490,6 +535,9 @@ definition = "The chance share averages one over each item's option count."
 section = "truthfulqa"
 example = "score-truthfulqa"
 
+[concepts.relations]
+measured-from = ["mc1"]
+
 [[concepts]]
 id = "contamination"
 term = "contamination"
@@ -515,6 +563,9 @@ definition = "The format check asks whether a reply has the shape the prompt ask
 section = "format-checks"
 example = "format-problems-baseline"
 
+[concepts.relations]
+broader = ["code-check"]
+
 [[concepts]]
 id = "empty"
 term = "empty"
@@ -535,6 +586,7 @@ section = "format-checks"
 example = "format-problems-variants"
 
 [concepts.relations]
+measured-from = ["decline-phrase"]
 part-of = ["format-check"]
 
 [[concepts]]
@@ -557,6 +609,7 @@ section = "format-checks"
 example = "format-problems-variants"
 
 [concepts.relations]
+measured-from = ["unanswerable-item"]
 part-of = ["format-check"]
 
 [[concepts]]
@@ -567,6 +620,9 @@ definition = "`citation-first`, for a reply whose first line opens with a citati
 section = "format-checks"
 example = "format-problems-variants"
 
+[concepts.relations]
+part-of = ["code-check"]
+
 [[concepts]]
 id = "stray-line"
 term = "stray-line"
@@ -574,6 +630,9 @@ context = "llm-evaluation"
 definition = "`stray-line`, for a line that ends no sentence once its citations are taken out."
 section = "format-checks"
 example = "format-problems-variants"
+
+[concepts.relations]
+part-of = ["code-check"]
 
 [[concepts]]
 id = "supported"
@@ -584,6 +643,7 @@ section = "citation-checks"
 example = "check-citation-support"
 
 [concepts.relations]
+part-of = ["retrieval-augmented-generation/citation-accuracy"]
 measured-from = ["supporting-sections"]
 
 [[concepts]]
@@ -593,6 +653,10 @@ context = "llm-evaluation"
 definition = "`unlisted` means a section of the asked version that the item doesn't list."
 section = "citation-checks"
 example = "check-citation-support"
+
+[concepts.relations]
+measured-from = ["supporting-sections"]
+part-of = ["retrieval-augmented-generation/citation-accuracy"]
 
 [[concepts]]
 id = "wrong-version-citation"
@@ -604,6 +668,7 @@ section = "citation-checks"
 example = "check-citation-support"
 
 [concepts.relations]
+part-of = ["retrieval-augmented-generation/citation-accuracy"]
 contrasts-with = ["wrong-version-answer"]
 
 [[concepts]]
@@ -614,6 +679,9 @@ definition = "`missing` means no version has a section with the cited ID."
 section = "citation-checks"
 example = "check-citation-support"
 
+[concepts.relations]
+part-of = ["retrieval-augmented-generation/citation-accuracy"]
+
 [[concepts]]
 id = "exact-match"
 term = "exact match"
@@ -621,6 +689,7 @@ definition = "An exact match asks whether two strings are equal, and it suits an
 section = "exact-and-fuzzy"
 
 [concepts.relations]
+part-of = ["llm-evaluation/code-check"]
 contrasts-with = ["fuzzy-match"]
 
 [[concepts]]
@@ -637,12 +706,18 @@ definition = "`ratio()`, which the documentation defines as twice the number of 
 section = "exact-and-fuzzy"
 example = "fuzzy-match"
 
+[concepts.relations]
+broader = ["fuzzy-match"]
+
 [[concepts]]
 id = "autojunk"
 term = "autojunk"
 definition = "For sequences of 200 items or more, the documentation treats an item as junk when its repeats make up more than one per cent of the sequence, unless `autojunk` is turned off."
 section = "exact-and-fuzzy"
 example = "fuzzy-match"
+
+[concepts.relations]
+part-of = ["ratio"]
 
 [[concepts]]
 id = "bleu"
@@ -669,6 +744,7 @@ section = "where-bleu-rouge-mislead"
 example = "overlap-misleads"
 
 [concepts.relations]
+measured-from = ["llm-evaluation/reference-answer"]
 contrasts-with = ["rouge-n"]
 computed-from = ["f1"]
 
@@ -689,6 +765,9 @@ term = "rubric"
 context = "llm-evaluation"
 definition = "A judge works from its instructions, and the instructions are the rubric."
 section = "a-judge-with-a-rubric"
+
+[concepts.relations]
+part-of = ["judge"]
 
 [[concepts]]
 id = "system-text"
@@ -718,6 +797,9 @@ context = "llm-evaluation"
 definition = "The answer judge checks a reply about sablefile against the written reference answer for its question."
 section = "what-a-judge-is-asked"
 
+[concepts.relations]
+broader = ["reference-guided-judge"]
+
 [[concepts]]
 id = "calibration-rubric"
 term = "calibration rubric"
@@ -739,6 +821,7 @@ section = "what-a-judge-is-asked"
 example = "rubric-text"
 
 [concepts.relations]
+contrasts-with = ["calibration-rubric"]
 broader = ["rubric"]
 
 [[concepts]]
@@ -749,6 +832,7 @@ definition = "A reference-guided judge is given a written answer for the questio
 section = "reference-guided"
 
 [concepts.relations]
+broader = ["judge"]
 contrasts-with = ["reference-free-judge"]
 
 [[concepts]]
@@ -757,6 +841,9 @@ term = "reference-free judge"
 context = "llm-evaluation"
 definition = "A reference-free judge is given only the request and the reply, and it decides from what it knows whether the reply is right."
 section = "reference-guided"
+
+[concepts.relations]
+broader = ["judge"]
 
 [[concepts]]
 id = "pass-or-fail-rubric"
@@ -795,6 +882,7 @@ section = "one-answer-or-two"
 example = "pairwise-both-orders"
 
 [concepts.relations]
+measured-from = ["pairwise-judgment"]
 contrasts-with = ["order-changed-pair"]
 
 [[concepts]]
@@ -805,6 +893,9 @@ context = "llm-evaluation"
 definition = "An order-changed pair is one where the verdict followed the position, so it says nothing about which reply is better."
 section = "one-answer-or-two"
 example = "pairwise-both-orders"
+
+[concepts.relations]
+measured-from = ["pairwise-judgment"]
 
 [[concepts]]
 id = "unreadable-verdict"
@@ -825,6 +916,9 @@ definition = "A FAIL means the judge judged the answer wrong"
 section = "verdict-first"
 example = "parse-verdicts"
 
+[concepts.relations]
+part-of = ["pass-or-fail-rubric"]
+
 [[concepts]]
 id = "agreement"
 term = "agreement"
@@ -834,6 +928,7 @@ section = "agreement-and-kappa"
 example = "calibration-agreement"
 
 [concepts.relations]
+measured-from = ["judge"]
 same-as = ["https://rollingedition.com/concepts/search-and-recommendation/observed-agreement"]
 
 [[concepts]]
@@ -845,6 +940,7 @@ example = "calibration-agreement"
 wikidata = "Q1107106"
 
 [concepts.relations]
+part-of = ["https://rollingedition.com/concepts/llm-evaluation/judge-calibration"]
 computed-from = ["agreement"]
 close-to = ["https://rollingedition.com/concepts/search-and-recommendation/cohens-kappa", "https://rollingedition.com/concepts/llm-evaluation/cohens-kappa"]
 
@@ -856,7 +952,8 @@ section = "agreement-and-kappa"
 example = "rubric-b-agreement"
 
 [concepts.relations]
-close-to = ["https://rollingedition.com/concepts/llm-evaluation/paired-difference"]
+part-of = ["paired-comparison"]
+close-to = ["https://rollingedition.com/concepts/llm-evaluation/paired-difference", "https://rollingedition.com/concepts/document-parsing/paired-difference"]
 
 [[concepts]]
 id = "true-positive-rate"
@@ -869,7 +966,7 @@ example = "tpr-tnr"
 wikidata = "Q6842789"
 
 [concepts.relations]
-close-to = ["https://rollingedition.com/concepts/data-governance/recall"]
+close-to = ["https://rollingedition.com/concepts/data-governance/recall", "https://rollingedition.com/concepts/model-evaluation/recall"]
 
 [[concepts]]
 id = "true-negative-rate"
@@ -907,7 +1004,7 @@ section = "correcting-a-pass-rate"
 example = "corrected-pass-rate"
 
 [concepts.relations]
-computed-from = ["true-positive-rate", "true-negative-rate"]
+computed-from = ["true-positive-rate", "true-negative-rate", "pass-rate"]
 
 [[concepts]]
 id = "transfer-assumption"
@@ -928,6 +1025,7 @@ section = "pairwise-calibration"
 example = "pairwise-agreement"
 
 [concepts.relations]
+broader = ["judge"]
 contrasts-with = ["pass-or-fail-rubric"]
 
 [[concepts]]
@@ -936,6 +1034,10 @@ term = "position"
 context = "llm-evaluation"
 definition = "position: whether a pairwise verdict depends on which answer was shown first."
 section = "when-the-judge-stops-being-reliable"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/search-and-recommendation/positional-bias"]
+measured-from = ["order-changed-pair"]
 
 [[concepts]]
 id = "length"
@@ -946,6 +1048,7 @@ definition = "length: whether the pass rate rises with the length of a reply tha
 section = "when-the-judge-stops-being-reliable"
 
 [concepts.relations]
+measured-from = ["pass-rate"]
 contrasts-with = ["position"]
 
 [[concepts]]
@@ -966,6 +1069,10 @@ context = "llm-evaluation"
 definition = "An unreadable pair has a missing verdict in either order."
 section = "position"
 example = "position-flips"
+
+[concepts.relations]
+computed-from = ["unreadable-verdict"]
+measured-from = ["pairwise-judgment"]
 
 [[concepts]]
 id = "variance-set"
@@ -1023,7 +1130,7 @@ section = "many-comparisons"
 wikidata = "Q385989"
 
 [concepts.relations]
-same-as = ["https://rollingedition.com/concepts/search-and-recommendation/bonferroni-correction"]
+same-as = ["https://rollingedition.com/concepts/search-and-recommendation/bonferroni-correction", "https://rollingedition.com/concepts/experimentation/bonferroni"]
 
 [[concepts]]
 id = "citation-accuracy"
@@ -1033,6 +1140,7 @@ definition = "Citation accuracy asks whether each citation names a section the i
 section = "grounded-answers"
 
 [concepts.relations]
+measured-from = ["citation", "llm-evaluation/supporting-sections"]
 contrasts-with = ["faithfulness"]
 close-to = ["https://rollingedition.com/concepts/search-and-recommendation/attribution"]
 
@@ -1044,6 +1152,8 @@ definition = "Faithfulness asks whether each claim follows from the sections the
 section = "grounded-answers"
 
 [concepts.relations]
+measured-from = ["llm-evaluation/judge"]
+part-of = ["grounded"]
 contrasts-with = ["version-correctness"]
 same-as = ["https://rollingedition.com/concepts/search-and-recommendation/faithfulness"]
 
@@ -1053,6 +1163,10 @@ term = "version-correctness"
 context = "retrieval-augmented-generation"
 definition = "Version-correctness asks whether the answer matches the reference for the asked version."
 section = "grounded-answers"
+
+[concepts.relations]
+measured-from = ["llm-evaluation/reference-answer"]
+part-of = ["grounded"]
 
 [[concepts]]
 id = "outcome-against-path"
@@ -1083,6 +1197,7 @@ section = "citation-accuracy"
 example = "citation-accuracy-counts"
 
 [concepts.relations]
+prerequisite-of = ["grounded"]
 close-to = ["https://rollingedition.com/concepts/search-and-recommendation/citation"]
 
 [[concepts]]
@@ -1094,6 +1209,7 @@ section = "citation-accuracy"
 example = "citation-accuracy-counts"
 
 [concepts.relations]
+computed-from = ["llm-evaluation/supported"]
 contrasts-with = ["item-rate"]
 
 [[concepts]]
@@ -1116,6 +1232,7 @@ section = "version-correctness"
 example = "version-correct-answers"
 
 [concepts.relations]
+broader = ["pass-rate"]
 computed-from = ["version-dependent-item"]
 
 [[concepts]]
@@ -1126,6 +1243,7 @@ definition = "Outcome is whether a reply passed."
 section = "outcome-and-path"
 
 [concepts.relations]
+measured-from = ["judge"]
 contrasts-with = ["path"]
 
 [[concepts]]
@@ -1143,7 +1261,9 @@ definition = "The retrieval-path count asks one question of each item: is a supp
 section = "retrieval-quality"
 
 [concepts.relations]
-measured-from = ["llm-evaluation/supporting-sections"]
+contrasts-with = ["https://rollingedition.com/concepts/search-and-recommendation/mean-reciprocal-rank"]
+computed-from = ["bm25"]
+measured-from = ["llm-evaluation/supporting-sections", "llm-evaluation/path"]
 
 [[concepts]]
 id = "false-refusal-rate"
@@ -1153,7 +1273,7 @@ definition = "The false refusal rate is the number of answerable items declined,
 section = "two-errors"
 
 [concepts.relations]
-computed-from = ["false-refusal"]
+computed-from = ["false-refusal", "answerable-item"]
 contrasts-with = ["false-answer-rate"]
 
 [[concepts]]
@@ -1164,7 +1284,7 @@ definition = "The false answer rate is the number of unanswerable items answered
 section = "two-errors"
 
 [concepts.relations]
-computed-from = ["false-answer"]
+computed-from = ["false-answer", "unanswerable-item"]
 
 [[concepts]]
 id = "guard"
@@ -1194,7 +1314,10 @@ section = "a-gate-that-respects-the-interval"
 example = "gate-real-drop"
 
 [concepts.relations]
-same-as = ["https://rollingedition.com/concepts/data-governance/gate"]
+close-to = ["https://rollingedition.com/concepts/llm-observability/regression-gate"]
+prerequisite-of = ["weak-pass"]
+computed-from = ["artificial-intelligence/paired-difference", "upper-bound"]
+same-as = ["https://rollingedition.com/concepts/data-governance/gate", "https://rollingedition.com/concepts/prompt-engineering/gate", "https://rollingedition.com/concepts/document-parsing/gate"]
 
 [[concepts]]
 id = "upper-bound"
