@@ -10,7 +10,11 @@ By the end of this chapter you can test a judge for two biases that this book's 
 
 Two cautions hold for the whole chapter, so they are said once, here. The judge is Qwen3-4B-Instruct-2507, and every rate in this chapter is measured on that model. The published figures the chapter cites come from other judges, and they show what can happen to a judge, not what this judge does. The second caution is size. The human-rated pairs and the dev items are small sets, so every rate comes with its count, and every comparison comes with an interval.
 
-The chapter takes three limits in turn. The first is position: whether a pairwise verdict depends on which answer was shown first. The second is length: whether the pass rate rises with the length of a reply that says no more. The third is self-preference: whether the judge favours answers written by its own model over answers of equal quality. The book can test the first two on its own recordings, because the recordings hold what the tests need: every human-rated pair judged in both orders, and every reply with a length that can be counted. It cannot test the third, and the section on it says why. The last section turns the three limits into rules a reader can apply, each tied to a count.
+The chapter takes three limits in turn, and the first is position. Position, or position bias, is a judge's tendency to prefer an answer because of where it appears, such as first of two, rather than for its quality. It is tested by showing the same pair in both orders.
+
+The second limit is length. Length bias, or verbosity bias, is a judge's tendency to score a longer reply higher even when it says nothing more. It can be tested by padding a reply without adding content and seeing whether the score rises. This book has no padded replies, so it runs a simpler test: whether the pass rate rises with the length of the reply.
+
+The third is self-preference: whether the judge favours answers written by its own model over answers of equal quality. The book can test the first two on its own recordings, because the recordings hold what the tests need: every human-rated pair judged in both orders, and every reply with a length that can be counted. It cannot test the third, and the section on it says why. The last section turns the three limits into rules a reader can apply, each tied to a count.
 
 ## Position {#position}
 
@@ -18,7 +22,7 @@ Ask the judge which of two replies is better, and its answer can depend on which
 
 The test is simple to state. Judge each pair twice, once with the replies in one order and once swapped. A verdict that follows the reply it prefers is consistent. A verdict that follows the position changes when the order changes, which means the judge's choice depends on where a reply sat as well as on what it says. A judge can lean toward the first reply it reads or toward the second. The test shows that lean only as order changes. It can't say what causes the lean, and it doesn't need to, because an order-changed verdict is one a reader should not use as it stands. [Chapter 5](a-judge-with-a-rubric) sets up the two orders and the verdicts, and [Chapter 6](calibrate-the-judge) checks the judge's choices against human ratings.
 
-Each human-rated pair is judged in both orders, and each pair lands in one of four kinds: consistent, order-changed, tie or unreadable. The example's output calls the order-changed pairs flipped. An unreadable pair has a missing verdict in either order. For the order-changed pairs, the question is which position won both orders.
+Each human-rated pair is judged in both orders, and each pair lands in one of four kinds: consistent, order-changed, tie or unreadable. The example's output calls the order-changed pairs flipped. In this book, an unreadable pair is a comparison of two replies, judged once in each order, in which the judge failed at least once to give a usable verdict. For the order-changed pairs, the question is which position won both orders.
 
 [Example: position-flips](../examples/position-flips.py)
 

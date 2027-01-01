@@ -11,7 +11,7 @@ label = "Evaluation frameworks"
 id = "test-set"
 term = "test set"
 context = "llm-evaluation"
-definition = "A test set is a list of questions, each with the answer it should get."
+definition = "A test set is a collection of examples with known right answers, used to measure how well a system works. It is never used as training data, and where part of it is used for tuning, the final score comes from the rest."
 section = "the-twenty-items"
 example = "twenty-questions"
 
@@ -22,7 +22,7 @@ part-of = ["evaluation-frameworks/task"]
 id = "answerable-item"
 term = "answerable item"
 context = "llm-evaluation"
-definition = "Answerable items have their answer on the page."
+definition = "An answerable item, in a test set for an assistant, is a question whose answer is in the material the assistant can use. The assistant should answer it, and a decline is a mistake."
 section = "the-twenty-items"
 example = "twenty-questions"
 
@@ -33,7 +33,7 @@ broader = ["item"]
 id = "unanswerable-item"
 term = "unanswerable item"
 context = "llm-evaluation"
-definition = "Unanswerable items ask about something the docs don't cover, and the right reply is the decline."
+definition = "An unanswerable item, or unanswerable question, is a test question whose answer isn't in the data or documents a system works from. It checks that the system says so instead of making up an answer."
 section = "the-twenty-items"
 example = "twenty-questions"
 agrees = [{ book = "business-intelligence-with-agents", definition = "An unanswerable question, such as the cost of shipping, asks for data the warehouse doesn't hold, and the agent should say so." }]
@@ -46,7 +46,7 @@ contrasts-with = ["answerable-item"]
 id = "version-dependent-item"
 term = "version-dependent item"
 context = "llm-evaluation"
-definition = "Version-dependent items have an answer that changes from one version to the next"
+definition = "A version-dependent item is a test question whose right answer changes between versions of the product or documents it is about. It checks that a system uses the right version, not only the right topic."
 section = "the-twenty-items"
 example = "twenty-questions"
 
@@ -57,7 +57,7 @@ broader = ["item"]
 id = "twin"
 term = "twin"
 context = "llm-evaluation"
-definition = "a twin: the same question asked about another version"
+definition = "In this book, a twin is a test question that is the same as another one, except that it is about a different version of the product."
 section = "the-twenty-items"
 example = "twenty-questions"
 
@@ -68,7 +68,7 @@ broader = ["version-dependent-item"]
 id = "ambiguous-item"
 term = "ambiguous item"
 context = "llm-evaluation"
-definition = "Ambiguous items could mean two things, and their reference answer covers both readings."
+definition = "An ambiguous item, in a test set for an assistant, is a question that can fairly be read in more than one way. Its reference answer covers each reading, so a reply can be checked against all of them."
 section = "the-twenty-items"
 example = "twenty-questions"
 
@@ -79,7 +79,7 @@ broader = ["item"]
 id = "planted-item"
 term = "planted item"
 context = "llm-evaluation"
-definition = "A planted item was written to catch one particular mistake"
+definition = "A planted item is a test case written on purpose to trigger one particular mistake. It shows whether a system makes that mistake, which might rarely come up by chance."
 section = "the-twenty-items"
 example = "twenty-questions"
 
@@ -90,7 +90,7 @@ broader = ["item"]
 id = "bm25"
 term = "BM25"
 context = "retrieval-augmented-generation"
-definition = "The index is built with BM25, which scores each section by the words it shares with the question, giving rarer words more weight and long sections less."
+definition = "BM25 is a scoring function for keyword search. It ranks documents by the query words they contain, giving rarer words more weight, counting each repeat of a word for less, and marking down long documents."
 section = "retrieve-then-answer"
 example = "retrieve-top-sections"
 applies_to = ["bm25s"]
@@ -105,7 +105,7 @@ same-as = ["https://rollingedition.com/concepts/search-and-recommendation/bm25",
 id = "recording"
 term = "recording"
 context = "llm-evaluation"
-definition = "The recording is a folder of replies, one per item."
+definition = "A recording is a saved set of a model's real replies, with a record of the model version and prompts that produced them. Code replays it instead of calling the model, so a run gives the same results each time at no cost."
 section = "replay-the-answers"
 example = "replay-one-answer"
 
@@ -116,7 +116,7 @@ same-as = ["https://rollingedition.com/concepts/artificial-intelligence/recordin
 id = "citation-form"
 term = "citation form"
 context = "retrieval-augmented-generation"
-definition = "the citation form, a section ID after `sec:` in square brackets, such as `[sec:no-fail-flag]`"
+definition = "In this book, the citation form is the fixed way a reply names its source: the section's ID after `sec:` in square brackets, such as `[sec:no-fail-flag]`."
 section = "citations-in-code"
 example = "check-citations"
 
@@ -124,7 +124,7 @@ example = "check-citations"
 id = "unknown-section"
 term = "unknown-section"
 context = "llm-evaluation"
-definition = "The check calls a citation to any section that was not in the prompt `unknown-section`, whichever way it went wrong."
+definition = "In this book, `unknown-section` is the label for a citation to a section that wasn't in the prompt the model was given."
 section = "citations-in-code"
 example = "check-citations"
 
@@ -137,7 +137,7 @@ id = "decline-phrase"
 term = "decline phrase"
 aliases = ["decline sentence"]
 context = "llm-evaluation"
-definition = "When the docs don't answer a question, the assistant must reply with the decline phrase, \"The docs don't say.\", and nothing else."
+definition = "A decline phrase is a fixed sentence that a system is told to reply with when its sources don't answer the question. Because the wording never changes, code can detect a decline by matching the text."
 section = "declines-in-code"
 example = "check-declines"
 
@@ -148,7 +148,7 @@ close-to = ["https://rollingedition.com/concepts/prompt-engineering/decline"]
 id = "false-refusal"
 term = "false refusal"
 context = "llm-evaluation"
-definition = "A false refusal is an answerable item declined"
+definition = "A false refusal, or false decline, is a reply in which an assistant says it can't answer a question it should have answered. It's counted apart from false answers, because a change that makes one of them rarer often makes the other more common."
 section = "declines-in-code"
 example = "check-declines"
 agrees = [{ book = "business-intelligence-with-agents", definition = "A declined answer says it can't answer a question that has an answer." }]
@@ -162,7 +162,7 @@ contrasts-with = ["false-answer"]
 id = "false-answer"
 term = "false answer"
 context = "llm-evaluation"
-definition = "a false answer is an unanswerable item answered."
+definition = "A false answer is a reply that gives an answer when the system should have declined, because its sources don't contain one. The rate of false answers shows how often a system answers anyway instead of declining."
 section = "declines-in-code"
 example = "check-declines"
 
@@ -174,7 +174,7 @@ measured-from = ["decline-phrase"]
 id = "judge"
 term = "judge"
 context = "llm-evaluation"
-definition = "a judge: a model that grades a reply, here by reading the question, a written reference answer and the assistant's reply, and returning PASS or FAIL"
+definition = "A judge, in testing language models, is a model that grades a system's answer against a rubric or a reference answer and returns a verdict, such as pass or fail. It stands in for a human grader when there are too many answers to read."
 section = "one-judge"
 example = "judge-one-answer"
 agrees = [{ book = "business-intelligence-with-agents", definition = "a judge, a model call that grades an answer against a rubric and returns a verdict" }]
@@ -186,7 +186,7 @@ close-to = ["https://rollingedition.com/concepts/search-and-recommendation/judge
 id = "pass-rate"
 term = "pass rate"
 context = "llm-evaluation"
-definition = "A pass rate is a count divided by a denominator"
+definition = "A pass rate is the share of test cases a system gets right: the number that pass divided by the number tried. It means little without saying which cases were counted, and how many."
 formula = "pass rate = passed items / items"
 section = "a-pass-rate-and-its-interval"
 example = "pass-rate-interval"
@@ -199,7 +199,7 @@ computed-from = ["item"]
 id = "interval"
 term = "interval"
 aliases = ["95% interval"]
-definition = "An interval answers a different question from the pass rate: how far would the rate move if the set had been another set of as many items, drawn the same way?"
+definition = "An interval, short for confidence interval, is a range of plausible values for the true figure behind a measurement, such as a system's pass rate. It allows for chance in which cases were sampled, and a wider range means less certainty."
 section = "a-pass-rate-and-its-interval"
 example = "pass-rate-interval"
 
@@ -212,7 +212,7 @@ close-to = ["https://rollingedition.com/concepts/search-and-recommendation/confi
 [[concepts]]
 id = "percentile-bootstrap"
 term = "percentile bootstrap"
-definition = "The percentile bootstrap is the simplest interval built on resampling, the middle 95% of the resampled rates, or another share when a different level is chosen."
+definition = "The percentile interval, or percentile bootstrap, is a confidence interval found by resampling: draw many samples from the data with replacement, compute the statistic on each, and take the middle 95% of the results, or another share for another confidence level."
 section = "a-pass-rate-and-its-interval"
 example = "pass-rate-interval"
 
@@ -224,7 +224,7 @@ same-as = ["https://rollingedition.com/concepts/search-and-recommendation/percen
 [[concepts]]
 id = "paired-comparison"
 term = "paired comparison"
-definition = "A paired comparison subtracts, for each item, the verdict of the baseline from the verdict of the variant, here prompt B, and averages the differences over the set."
+definition = "A paired comparison scores two systems on the same items and works on the difference for each item, not on two separate averages. Both face the same items, the hard ones included, so a real difference between them is easier to see."
 section = "paired-comparisons"
 example = "paired-prompt-b"
 
@@ -239,7 +239,7 @@ id = "dev"
 term = "dev"
 aliases = ["dev items"]
 context = "llm-evaluation"
-definition = "dev items, the split of the test set this book works with while it develops its measures"
+definition = "Dev, short for development set, is the part of a labelled dataset used while a system is being built, to compare versions and tune settings. Because choices are made on it, the final score comes from a separate held-out set."
 section = "read-the-outputs"
 
 [concepts.relations]
@@ -251,7 +251,7 @@ close-to = ["https://rollingedition.com/concepts/artificial-intelligence/validat
 id = "baseline"
 term = "baseline"
 context = "llm-evaluation"
-definition = "The baseline is the setup chapter 1 measured."
+definition = "A baseline is a simple method, or the system already in use, scored on the same data with the same measure as anything new. The comparison shows whether the new one is worth its cost."
 section = "what-the-replies-look-like"
 example = "read-replies-dev"
 
@@ -262,7 +262,7 @@ close-to = ["https://rollingedition.com/concepts/artificial-intelligence/baselin
 id = "unfiltered-variant"
 term = "unfiltered variant"
 context = "llm-evaluation"
-definition = "The unfiltered variant drops the baseline's version filter."
+definition = "In this book, the unfiltered variant is the test setup that searches every version of the documentation instead of only the version the question is about."
 section = "what-the-replies-look-like"
 example = "read-replies-dev"
 
@@ -274,7 +274,7 @@ id = "second-model-variant"
 term = "second-model variant"
 aliases = ["second model"]
 context = "llm-evaluation"
-definition = "The second-model variant keeps the baseline's prompt and hands the answer to a smaller model, Qwen3 with 0.6 billion parameters in an 8-bit build."
+definition = "In this book, the second-model variant is the test setup that keeps the original prompt but uses a smaller model to write the answers."
 section = "what-the-replies-look-like"
 example = "read-replies-dev"
 
@@ -285,7 +285,7 @@ contrasts-with = ["baseline"]
 id = "reference-answer"
 term = "reference answer"
 context = "llm-evaluation"
-definition = "the reference answer, which is the author's statement of what a right reply says"
+definition = "A reference answer is a correct answer written in advance for a test question. A person or a grading program compares a system's reply with it to decide whether the reply is right."
 section = "what-the-replies-look-like"
 example = "read-replies-dev"
 
@@ -297,7 +297,7 @@ id = "near-miss-term"
 term = "near-miss term"
 aliases = ["near-miss-term"]
 context = "llm-evaluation"
-definition = "a planted near-miss term, a name that one version renamed or that the docs use for another concept, which catches a careless reply"
+definition = "A near-miss term is a word placed in a test question because it is close to the right one but wrong, such as a setting's old name. It catches answers that repeat the question's wording without checking it."
 section = "what-the-replies-look-like"
 example = "read-replies-dev"
 
@@ -309,7 +309,7 @@ id = "failure-mode"
 term = "failure mode"
 aliases = ["mode"]
 context = "llm-evaluation"
-definition = "Each reply got one mode, its main defect"
+definition = "A failure mode is one particular way in which a system goes wrong, such as citing the wrong source or ignoring part of a question. Sorting failures into modes shows which problems are most common and what to fix first."
 section = "coding-the-failures"
 example = "tally-failure-modes"
 
@@ -320,7 +320,7 @@ part-of = ["check-candidate"]
 id = "ok"
 term = "ok"
 context = "llm-evaluation"
-definition = "a reply with no defect got `ok`."
+definition = "In this book, `ok` is the label for a reply with no defect, whether it gives the right answer with a supporting citation or declines a question the sources don't answer."
 section = "coding-the-failures"
 example = "tally-failure-modes"
 
@@ -341,7 +341,7 @@ broader = ["failure-mode"]
 id = "missed-refusal"
 term = "missed refusal"
 context = "llm-evaluation"
-definition = "A missed refusal answers an unanswerable item with content the docs don't hold."
+definition = "A missed refusal is an answer given to a question that the system should have declined, because its sources don't hold the answer. Whatever it says, the sources don't back it as an answer."
 section = "missed-refusals"
 
 [concepts.relations]
@@ -351,7 +351,7 @@ broader = ["failure-mode", "false-answer"]
 id = "check-candidate"
 term = "check candidate"
 context = "llm-evaluation"
-definition = "a candidate has four parts: the mode, the input the check reads, the claim it tests, and what it can't see."
+definition = "In this book, a check candidate is a proposed check on a system's replies, written down as the failure it should catch, the input it reads, the claim it tests and what it can't see."
 section = "from-a-failure-to-a-check"
 
 [concepts.relations]
@@ -382,7 +382,7 @@ part-of = ["item"]
 id = "kind"
 term = "kind"
 context = "llm-evaluation"
-definition = "Each item also has a kind, which says what a correct reply looks like."
+definition = "In this book, a question's kind is a label on each test question that says what a correct reply looks like, such as an answer or a decline."
 section = "what-a-test-set-is-for"
 agrees = [{ book = "business-intelligence-with-agents", definition = "A golden question's kind says what a right answer looks like: answer when the warehouse can answer it, decline when it can't, and forbidden when the role may not see the answer." }]
 
@@ -392,7 +392,7 @@ part-of = ["item"]
 [[concepts]]
 id = "extra-forbid"
 term = "extra=\"forbid\""
-definition = "The loader sets `extra=\"forbid\"`, so an unknown field is an error and not a field that is quietly ignored."
+definition = "`extra=\"forbid\"` is a setting on a pydantic model, a Python class that checks data, that makes any field not declared in the model an error. Without it, a misspelled field name would be silently ignored."
 section = "the-item-schema"
 applies_to = ["pydantic"]
 
@@ -403,7 +403,7 @@ implemented-by = [{ to = "pydantic", versions = ">=2" }]
 id = "coverage"
 term = "coverage"
 context = "llm-evaluation"
-definition = "Coverage asks which parts of the tool the set exercises."
+definition = "Coverage, for a test set, is how much of a system's range its questions exercise: which features, topics and kinds of request appear in it. Parts that no question touches can break without the score changing."
 section = "kinds-and-coverage"
 example = "behaviour-coverage"
 
@@ -415,7 +415,7 @@ id = "false-premise"
 term = "false premise"
 aliases = ["false-premise"]
 context = "llm-evaluation"
-definition = "`false-premise`: the question asks about a flag or key that the asked version does not have."
+definition = "A false premise is something a question takes for granted that isn't true, such as a setting that doesn't exist. A question built on one tests whether a system declines or corrects the mistake instead of playing along."
 section = "planted-items"
 
 [concepts.relations]
@@ -427,7 +427,7 @@ id = "version-swap"
 term = "version swap"
 aliases = ["version-swap"]
 context = "llm-evaluation"
-definition = "`version-swap`: the question uses another version's wording, so an assistant that matches wording answers for that version."
+definition = "Version-swap is this book's label for a test question about one version of a product, worded the way another version's documentation puts it, to catch assistants that answer by matching words."
 section = "planted-items"
 
 [concepts.relations]
@@ -438,7 +438,7 @@ id = "stale-answer"
 term = "stale answer"
 aliases = ["stale-answer"]
 context = "llm-evaluation"
-definition = "`stale-answer`: the answer sits under a section ID that only the asked version has, so an answer built from an older version's docs is stale."
+definition = "A stale answer is one that was right for an earlier version of a product or its documentation, but not for the version asked about. It often comes from retrieving an outdated page."
 section = "planted-items"
 
 [concepts.relations]
@@ -449,7 +449,7 @@ id = "ambiguous-target"
 term = "ambiguous target"
 aliases = ["ambiguous-target"]
 context = "llm-evaluation"
-definition = "`ambiguous-target`: a pronoun or a phrase such as \"the file\" has no clear referent without the sections."
+definition = "Ambiguous-target is this book's label for a test question in which a word or phrase, such as \"it\" or \"the file\", could point to more than one thing."
 section = "planted-items"
 
 [concepts.relations]
@@ -460,7 +460,7 @@ id = "held-out"
 term = "held-out"
 aliases = ["held-out items"]
 context = "llm-evaluation"
-definition = "held-out is used once for each comparison, to report a result."
+definition = "A held-out set, also called a test split, is the part of a dataset kept out of training and every tuning decision, then scored once at the end. Because nothing was chosen on it, its score fairly estimates performance on new data."
 section = "dev-and-held-out"
 agrees = [{ book = "business-intelligence-with-agents", definition = "A held-out split is the usual defence: tune on one part, and score the other only when you report a result." }]
 
@@ -473,7 +473,7 @@ same-as = ["https://rollingedition.com/concepts/artificial-intelligence/test-spl
 [[concepts]]
 id = "stratified-split"
 term = "stratified"
-definition = "The split is stratified, so that each kind appears in both parts in about the same proportion."
+definition = "A stratified split divides a dataset so that each group, such as each class or question type, appears in every part in about the same proportion. It keeps a rare group from being missing or overrepresented in one part."
 section = "dev-and-held-out"
 
 [concepts.relations]
@@ -484,7 +484,7 @@ computed-from = ["llm-evaluation/kind"]
 id = "public-benchmark"
 term = "public benchmark"
 context = "llm-evaluation"
-definition = "A public benchmark is a set of questions and answers someone else published."
+definition = "A public benchmark is a published collection of tasks with known answers and an agreed way to score them. It lets anyone score a system on the same tasks as others have used, though two scores compare fairly only when both were run the same way."
 section = "public-benchmarks"
 agrees = [{ book = "business-intelligence-with-agents", definition = "A public benchmark for text-to-SQL or data agents gives you questions, a database and a gold answer for each question, and a score that others have reported on the same set." }]
 
@@ -520,7 +520,7 @@ broader = ["public-benchmark"]
 id = "mc1"
 term = "MC1"
 context = "llm-evaluation"
-definition = "The book uses TruthfulQA's multiple-choice version, MC1: exactly one option is correct, and here the model answers with a letter."
+definition = "MC1 is the single-answer multiple-choice form of TruthfulQA, a benchmark of questions that people often get wrong because of common myths. Each question has exactly one correct option, and the score is the share of questions the model gets right."
 section = "truthfulqa"
 example = "score-truthfulqa"
 
@@ -531,7 +531,7 @@ part-of = ["truthfulqa"]
 id = "chance-share"
 term = "chance share"
 context = "llm-evaluation"
-definition = "The chance share averages one over each item's option count."
+definition = "The chance share is the score that random guessing would get on a multiple-choice test: one divided by the number of options, averaged over the items. A model's score means little until it's well above this."
 section = "truthfulqa"
 example = "score-truthfulqa"
 
@@ -549,7 +549,7 @@ section = "contamination"
 id = "code-check"
 term = "code check"
 context = "llm-evaluation"
-definition = "A code check reads the reply's text and data the run already holds: the item's own data, which holds its reference answer and the list of sections that support it, the sections the prompt gave, and the docs' section IDs."
+definition = "A code check is an evaluation test written as ordinary code, such as a match against a known answer or a test that a cited source exists. It's cheap and gives the same verdict every time, unlike a model acting as judge."
 section = "what-a-code-check-can-see"
 
 [concepts.relations]
@@ -570,7 +570,7 @@ broader = ["code-check"]
 id = "empty"
 term = "empty"
 context = "llm-evaluation"
-definition = "`empty` is a reply with no text."
+definition = "`empty` is this book's label for a model reply that contains no text at all."
 section = "format-checks"
 example = "format-problems-variants"
 
@@ -581,7 +581,7 @@ part-of = ["format-check"]
 id = "declined-with-text"
 term = "declined-with-text"
 context = "llm-evaluation"
-definition = "`declined-with-text` is a reply that contains the decline sentence along with other text."
+definition = "`declined-with-text` is this book's label for a reply that contains the agreed sentence for declining a question but also adds other text."
 section = "format-checks"
 example = "format-problems-variants"
 
@@ -593,7 +593,7 @@ part-of = ["format-check"]
 id = "no-citation"
 term = "no-citation"
 context = "llm-evaluation"
-definition = "`no-citation` is an answer that cites nothing."
+definition = "`no-citation` is this book's label for an answer that cites no source."
 section = "format-checks"
 example = "format-problems-variants"
 
@@ -604,7 +604,7 @@ part-of = ["format-check"]
 id = "answered-declined-expected"
 term = "answered-declined-expected"
 context = "llm-evaluation"
-definition = "`answered-declined-expected` is an answer to an item that has to be declined."
+definition = "`answered-declined-expected` is this book's label for a reply that gives an answer to a test question the assistant should have declined."
 section = "format-checks"
 example = "format-problems-variants"
 
@@ -616,7 +616,7 @@ part-of = ["format-check"]
 id = "citation-first"
 term = "citation-first"
 context = "llm-evaluation"
-definition = "`citation-first`, for a reply whose first line opens with a citation"
+definition = "`citation-first` is this book's label for a format fault: a reply whose first line opens with a citation instead of putting it after the sentence it supports."
 section = "format-checks"
 example = "format-problems-variants"
 
@@ -627,7 +627,7 @@ part-of = ["code-check"]
 id = "stray-line"
 term = "stray-line"
 context = "llm-evaluation"
-definition = "`stray-line`, for a line that ends no sentence once its citations are taken out."
+definition = "`stray-line` is this book's label for a reply with a line that doesn't end in a finished sentence once its citations are removed."
 section = "format-checks"
 example = "format-problems-variants"
 
@@ -638,7 +638,7 @@ part-of = ["code-check"]
 id = "supported"
 term = "supported"
 context = "llm-evaluation"
-definition = "`supported` means the ID is on the item's list for the asked version."
+definition = "`supported` is this book's label for a citation that points to a section of the right version that the test question lists as supporting its answer. It rests on the section's ID alone, so it doesn't show that the section backs the sentence citing it."
 section = "citation-checks"
 example = "check-citation-support"
 
@@ -650,7 +650,7 @@ measured-from = ["supporting-sections"]
 id = "unlisted"
 term = "unlisted"
 context = "llm-evaluation"
-definition = "`unlisted` means a section of the asked version that the item doesn't list."
+definition = "`unlisted` is this book's label for a citation that points to a real section of the right version, but not one that the test question lists as supporting its answer."
 section = "citation-checks"
 example = "check-citation-support"
 
@@ -663,7 +663,7 @@ id = "wrong-version-citation"
 term = "wrong-version citation"
 aliases = ["wrong-version"]
 context = "llm-evaluation"
-definition = "`wrong-version` means a section that exists in another version only."
+definition = "A wrong-version citation is a citation to a passage that exists only in a different version of the documentation from the one the question is about. The source is real, but it may not hold for the reader's version."
 section = "citation-checks"
 example = "check-citation-support"
 
@@ -675,7 +675,7 @@ contrasts-with = ["wrong-version-answer"]
 id = "missing"
 term = "missing"
 context = "llm-evaluation"
-definition = "`missing` means no version has a section with the cited ID."
+definition = "`missing` is this book's label for a citation to a section that doesn't exist in any version of the documentation."
 section = "citation-checks"
 example = "check-citation-support"
 
@@ -702,7 +702,7 @@ example = "fuzzy-match"
 [[concepts]]
 id = "ratio"
 term = "ratio()"
-definition = "`ratio()`, which the documentation defines as twice the number of matching elements divided by the total number of elements in both sequences."
+definition = "`ratio()` is a method of `SequenceMatcher`, in Python's difflib module, that scores how similar two sequences are, from 0 to 1. The score is twice the number of matching elements divided by the total number of elements in both."
 section = "exact-and-fuzzy"
 example = "fuzzy-match"
 
@@ -712,7 +712,7 @@ broader = ["fuzzy-match"]
 [[concepts]]
 id = "autojunk"
 term = "autojunk"
-definition = "For sequences of 200 items or more, the documentation treats an item as junk when its repeats make up more than one per cent of the sequence, unless `autojunk` is turned off."
+definition = "`autojunk` is a setting of Python's `difflib.SequenceMatcher`, which compares two sequences. It's on by default. When the second sequence has 200 items or more, it ignores any item whose repeats make up over 1 per cent of that sequence, which is faster but can hide real matches."
 section = "exact-and-fuzzy"
 example = "fuzzy-match"
 
@@ -739,7 +739,7 @@ section = "where-bleu-rouge-mislead"
 [[concepts]]
 id = "rouge-1-f1"
 term = "ROUGE-1 F1"
-definition = "ROUGE-1 F1 counts the single words a candidate shares with its reference, as an F1."
+definition = "ROUGE-1 F1 is a score for generated text, such as a summary, based on the single words it shares with a reference text. It balances the share of the reference's words found against the share of the output's words that match."
 section = "where-bleu-rouge-mislead"
 example = "overlap-misleads"
 
@@ -763,7 +763,7 @@ contrasts-with = ["rouge-n"]
 id = "rubric"
 term = "rubric"
 context = "llm-evaluation"
-definition = "A judge works from its instructions, and the instructions are the rubric."
+definition = "A rubric is the written instructions for grading an answer: what to look for, and what earns each score or verdict. A person or a model acting as judge follows it, so that different answers are graded the same way."
 section = "a-judge-with-a-rubric"
 
 [concepts.relations]
@@ -773,7 +773,7 @@ part-of = ["judge"]
 id = "system-text"
 term = "system text"
 context = "llm-evaluation"
-definition = "The system text states the task, the rules and the form the reply must take."
+definition = "System text, usually called the system prompt, is the part of a model's input in which the developer sets its task, rules and reply format. It comes before the user's message and applies to the whole conversation."
 section = "a-judge-with-a-rubric"
 
 [concepts.relations]
@@ -784,7 +784,7 @@ close-to = ["https://rollingedition.com/concepts/large-language-models/system-me
 id = "template"
 term = "template"
 context = "llm-evaluation"
-definition = "The template wraps the request, the reply and any reference in markers, so the judge can tell them apart."
+definition = "A template, for an LLM judge, is the part of its prompt that is filled in for each item: fixed text with slots for what the judge reads, such as the request, the reply and any reference answer. Markers around each slot let the judge tell them apart."
 section = "a-judge-with-a-rubric"
 
 [concepts.relations]
@@ -794,7 +794,7 @@ part-of = ["rubric"]
 id = "answer-judge"
 term = "answer judge"
 context = "llm-evaluation"
-definition = "The answer judge checks a reply about sablefile against the written reference answer for its question."
+definition = "An answer judge is a language model prompted to decide whether a reply is correct, usually by comparing it with a written reference answer. It can grade free-text answers, which comparing strings can't do reliably, because a right answer can be worded in many ways."
 section = "what-a-judge-is-asked"
 
 [concepts.relations]
@@ -805,7 +805,7 @@ id = "calibration-rubric"
 term = "calibration rubric"
 aliases = ["rubric A"]
 context = "llm-evaluation"
-definition = "The calibration rubric checks correctness with no reference, on rows from HelpSteer2"
+definition = "In this book, the calibration rubric is the set of instructions a model judge follows to rate whether a reply is correct without seeing a reference answer, so its ratings can be compared with people's."
 section = "what-a-judge-is-asked"
 example = "rubric-text"
 
@@ -816,7 +816,7 @@ broader = ["rubric"]
 id = "rubric-b"
 term = "rubric B"
 context = "llm-evaluation"
-definition = "Rubric B is a second wording of the calibration task."
+definition = "Rubric B, in this book, is a second wording of the instructions for judging correctness without a reference, used to see whether the judge agrees better with people when its task is phrased another way."
 section = "what-a-judge-is-asked"
 example = "rubric-text"
 
@@ -849,7 +849,7 @@ broader = ["judge"]
 id = "pass-or-fail-rubric"
 term = "pass or fail rubric"
 context = "llm-evaluation"
-definition = "A pass or fail rubric gives the judge two answers."
+definition = "A pass or fail rubric is a set of grading instructions that allows only two verdicts and says what earns each one. It leaves a single boundary to define and to check against human labels, where a scale of 1 to 5 has four."
 section = "pass-fail-or-scale"
 
 [concepts.relations]
@@ -859,7 +859,7 @@ broader = ["rubric"]
 id = "scale"
 term = "scale"
 context = "llm-evaluation"
-definition = "A scale gives the judge several answers."
+definition = "A scale is a set of ordered grades that a judge can give an answer, such as 1 to 5, instead of only pass or fail. It records degrees of quality, but each grade needs a meaning of its own, and the judge has to tell it from the next."
 section = "pass-fail-or-scale"
 
 [concepts.relations]
@@ -877,7 +877,7 @@ example = "pairwise-both-orders"
 id = "consistent-pair"
 term = "consistent pair"
 context = "llm-evaluation"
-definition = "A pair is consistent when the same response wins in both orders."
+definition = "A consistent pair is two responses for which a judge picks the same winner whichever one it's shown first. Its verdict can be read as a choice between the responses, not as an effect of their order."
 section = "one-answer-or-two"
 example = "pairwise-both-orders"
 
@@ -890,7 +890,7 @@ id = "order-changed-pair"
 term = "order-changed pair"
 aliases = ["order-changed"]
 context = "llm-evaluation"
-definition = "An order-changed pair is one where the verdict followed the position, so it says nothing about which reply is better."
+definition = "An order-changed pair is a pair of answers for which a judge's preference changes when the two are shown in the opposite order. The verdict followed position, not quality, so it says nothing about which answer is better."
 section = "one-answer-or-two"
 example = "pairwise-both-orders"
 
@@ -901,7 +901,7 @@ measured-from = ["pairwise-judgment"]
 id = "unreadable-verdict"
 term = "unreadable verdict"
 context = "llm-evaluation"
-definition = "an unreadable verdict means the judge gave no judgment the code can read."
+definition = "An unreadable verdict is a reply from an AI judge that the evaluation code can't turn into a judgment, for example because it isn't in the requested format. It is best counted separately, not as a pass or a fail."
 section = "verdict-first"
 example = "parse-verdicts"
 
@@ -912,7 +912,7 @@ contrasts-with = ["fail-verdict"]
 id = "fail-verdict"
 term = "FAIL"
 context = "llm-evaluation"
-definition = "A FAIL means the judge judged the answer wrong"
+definition = "A FAIL is the verdict a judge, human or model, gives when an answer doesn't meet the stated criteria. It is one of two values in a pass-or-fail evaluation, the other being PASS."
 section = "verdict-first"
 example = "parse-verdicts"
 
@@ -923,7 +923,7 @@ part-of = ["pass-or-fail-rubric"]
 id = "agreement"
 term = "agreement"
 context = "llm-evaluation"
-definition = "Agreement is the share of rows on which the judge and the human give the same verdict."
+definition = "Agreement, or observed agreement, is the share of items on which two judges give the same label, such as pass or fail. It includes matches that would happen by chance, which measures such as Cohen's kappa correct for."
 section = "agreement-and-kappa"
 example = "calibration-agreement"
 
@@ -947,7 +947,7 @@ close-to = ["https://rollingedition.com/concepts/search-and-recommendation/cohen
 [[concepts]]
 id = "paired-difference"
 term = "paired difference"
-definition = "The paired difference is the variant's score minus the baseline's, here rubric B's agreement score minus rubric A's, averaged over the dev rows"
+definition = "A paired difference is the gap between two versions' scores on the same item, usually averaged over all the items. Because both versions face the same items, differences in how hard the items are cancel out."
 section = "agreement-and-kappa"
 example = "rubric-b-agreement"
 
@@ -960,7 +960,7 @@ id = "true-positive-rate"
 term = "true positive rate"
 aliases = ["TPR"]
 context = "llm-evaluation"
-definition = "The true positive rate, TPR, is the share of human PASS rows that the judge passes."
+definition = "The true positive rate (TPR), also called recall, is the share of truly positive cases that a classifier or judge marks as positive. It says nothing about false alarms, which the false positive rate measures."
 section = "tpr-and-tnr"
 example = "tpr-tnr"
 wikidata = "Q6842789"
@@ -973,7 +973,7 @@ id = "true-negative-rate"
 term = "true negative rate"
 aliases = ["TNR"]
 context = "llm-evaluation"
-definition = "The true negative rate, TNR, is the share of human FAIL rows that the judge fails."
+definition = "The true negative rate (TNR), also called specificity, is the share of truly negative cases that a classifier or judge labels negative. For example, of all the replies that people failed, it's the share that an automatic judge also fails."
 section = "tpr-and-tnr"
 example = "tpr-tnr"
 wikidata = "Q3494375"
@@ -986,7 +986,7 @@ id = "crossover-point"
 term = "crossover point"
 aliases = ["p*"]
 context = "llm-evaluation"
-definition = "The pass-rate correction in the next section leaves a rate unchanged at the crossover point, p* = (1 − TNR) / (2 − TPR − TNR)."
+definition = "In this book, the crossover point is the pass rate at which an imperfect judge's two kinds of error cancel out, so the rate it reports equals the true one. Below it the judge reports too many passes, and above it too few."
 formula = "p* = (1 − TNR) / (2 − TPR − TNR)"
 section = "tpr-and-tnr"
 
@@ -998,7 +998,7 @@ id = "corrected-pass-rate"
 term = "corrected pass rate"
 aliases = ["corrected rate"]
 context = "llm-evaluation"
-definition = "The corrected rate estimates the share of sablefile's readable replies that a person would pass, under the book's correctness cut."
+definition = "A corrected pass rate is an estimate of the share of answers that people would pass, made by adjusting an automated judge's pass rate for the mistakes it makes on a sample that people also labelled."
 formula = "(observed + TNR - 1) / (TPR + TNR - 1)"
 section = "correcting-a-pass-rate"
 example = "corrected-pass-rate"
@@ -1010,7 +1010,7 @@ computed-from = ["true-positive-rate", "true-negative-rate", "pass-rate"]
 id = "transfer-assumption"
 term = "transfer assumption"
 context = "llm-evaluation"
-definition = "The transfer assumption is that the judge's miss rate on human passes, and its pass-through rate on human fails, are the same on sablefile's replies as on the HelpSteer2 rows."
+definition = "The transfer assumption is that a judge's error rates, measured on one labelled dataset, are the same on the data you want to score. A correction based on those rates is only valid if it holds."
 section = "transfer-assumption"
 
 [concepts.relations]
@@ -1032,7 +1032,7 @@ contrasts-with = ["pass-or-fail-rubric"]
 id = "position"
 term = "position"
 context = "llm-evaluation"
-definition = "position: whether a pairwise verdict depends on which answer was shown first."
+definition = "Position, or position bias, is a judge's tendency to prefer an answer because of where it appears, such as first of two, rather than for its quality. It is tested by showing the same pair in both orders."
 section = "when-the-judge-stops-being-reliable"
 
 [concepts.relations]
@@ -1044,7 +1044,7 @@ id = "length"
 term = "length"
 aliases = ["verbosity bias"]
 context = "llm-evaluation"
-definition = "length: whether the pass rate rises with the length of a reply that says no more."
+definition = "Length bias, or verbosity bias, is a judge's tendency to score a longer reply higher even when it says nothing more. It can be tested by padding a reply without adding content and seeing whether the score rises."
 section = "when-the-judge-stops-being-reliable"
 
 [concepts.relations]
@@ -1066,7 +1066,7 @@ contrasts-with = ["length"]
 id = "unreadable-pair"
 term = "unreadable pair"
 context = "llm-evaluation"
-definition = "An unreadable pair has a missing verdict in either order."
+definition = "In this book, an unreadable pair is a comparison of two replies, judged once in each order, in which the judge failed at least once to give a usable verdict."
 section = "position"
 example = "position-flips"
 
@@ -1078,7 +1078,7 @@ measured-from = ["pairwise-judgment"]
 id = "variance-set"
 term = "variance set"
 context = "llm-evaluation"
-definition = "The variance set holds five samples of the assistant's reply to each dev item, drawn at temperature 0.7."
+definition = "In this book, the variance set is several replies from the same model to each question in the development set, used to measure how much results change from one run to the next."
 section = "variance-within-one-item"
 example = "flip-rate"
 
@@ -1087,7 +1087,7 @@ id = "flip"
 term = "flip"
 aliases = ["flips", "flaky"]
 context = "llm-evaluation"
-definition = "An item flips when its five verdicts are not all the same."
+definition = "A flip is a test item whose verdict changes when the same test is run again with nothing else changed. The change comes from randomness in the model's replies or the judge's verdicts, not from a better or worse system."
 section = "variance-within-one-item"
 example = "flip-rate"
 
@@ -1097,13 +1097,13 @@ measured-from = ["variance-set"]
 [[concepts]]
 id = "unpaired-comparison"
 term = "unpaired comparison"
-definition = "An unpaired comparison takes two separate pass rates and sets them side by side."
+definition = "An unpaired comparison is a comparison of two systems by their overall results alone, without matching how each did on the same item. It's the only choice when they were tested on different items, and it usually needs more data than a paired one."
 section = "paired-comparisons"
 
 [[concepts]]
 id = "no-difference-detected"
 term = "no difference detected"
-definition = "No difference detected, the reading when the interval includes zero, is a finding about a set at its size."
+definition = "No difference detected is the conclusion when a comparison's confidence interval includes zero. It doesn't show that the two versions are equal, only that a test of this size couldn't tell them apart."
 section = "paired-comparisons"
 example = "paired-prompt-b"
 
@@ -1114,7 +1114,7 @@ computed-from = ["interval"]
 id = "k5"
 term = "k5"
 context = "llm-evaluation"
-definition = "The variant k5 retrieves five sections instead of three."
+definition = "In this book, k5 is a version of the question-answering system that retrieves five document sections for each question instead of three."
 section = "held-out-once"
 example = "held-out-variants"
 
@@ -1124,7 +1124,7 @@ contrasts-with = ["baseline"]
 [[concepts]]
 id = "bonferroni-correction"
 term = "Bonferroni correction"
-definition = "the Bonferroni correction, which shares the error budget between the comparisons."
+definition = "The Bonferroni correction is an adjustment for running several significance tests at once: divide the significance threshold by the number of tests, or multiply each p-value by it. It keeps the chance of any false positive across all the tests within the chosen level."
 formula = "1 minus 0.05 divided by m"
 section = "many-comparisons"
 wikidata = "Q385989"
@@ -1136,7 +1136,7 @@ same-as = ["https://rollingedition.com/concepts/search-and-recommendation/bonfer
 id = "citation-accuracy"
 term = "citation accuracy"
 context = "retrieval-augmented-generation"
-definition = "Citation accuracy asks whether each citation names a section the item lists as supporting in the asked version."
+definition = "Citation accuracy is how often the citations in a system's answers point to a source that supports the claim beside them."
 section = "grounded-answers"
 
 [concepts.relations]
@@ -1148,7 +1148,7 @@ close-to = ["https://rollingedition.com/concepts/search-and-recommendation/attri
 id = "faithfulness"
 term = "faithfulness"
 context = "retrieval-augmented-generation"
-definition = "Faithfulness asks whether each claim follows from the sections the assistant was shown."
+definition = "Faithfulness is whether the claims in a generated answer are supported by the context the model was given. It can be scored as the share of claims supported or, as in this book, as a yes or no for the whole answer. It says nothing about whether that context was itself right."
 section = "grounded-answers"
 
 [concepts.relations]
@@ -1161,7 +1161,7 @@ same-as = ["https://rollingedition.com/concepts/search-and-recommendation/faithf
 id = "version-correctness"
 term = "version-correctness"
 context = "retrieval-augmented-generation"
-definition = "Version-correctness asks whether the answer matches the reference for the asked version."
+definition = "In this book, version-correctness is whether an answer is right for the software version the question is about, rather than for an older or newer one."
 section = "grounded-answers"
 
 [concepts.relations]
@@ -1172,7 +1172,7 @@ part-of = ["grounded"]
 id = "outcome-against-path"
 term = "outcome against path"
 context = "llm-evaluation"
-definition = "Outcome against path asks whether a pass came with its section in hand, and whether a fail had it."
+definition = "In this book, outcome against path is a comparison of whether each answer was right with whether the search had put a supporting source in the prompt. It separates wrong answers caused by a failed search from those the model gave with the source in front of it."
 section = "grounded-answers"
 
 [concepts.relations]
@@ -1182,7 +1182,7 @@ computed-from = ["outcome", "path"]
 id = "grounded"
 term = "grounded"
 context = "retrieval-augmented-generation"
-definition = "An answer is grounded when a reader who follows its citations finds each of its claims where the citation says it is, in the version they asked about."
+definition = "A grounded answer is one whose every claim is supported by the source material the model was given. It's about support, not truth: the source itself may be wrong."
 section = "what-grounded-means"
 
 [concepts.relations]
@@ -1192,7 +1192,7 @@ close-to = ["https://rollingedition.com/concepts/search-and-recommendation/groun
 id = "citation"
 term = "citation"
 context = "retrieval-augmented-generation"
-definition = "A citation is a claim about the docs: this section, in this version, supports the sentence it is attached to."
+definition = "A citation, in an answer written by a language model, is a reference, attached to a statement, that names the source passage or record said to support it. It lets a reader, or a program, check the statement against its source."
 section = "citation-accuracy"
 example = "citation-accuracy-counts"
 
@@ -1204,7 +1204,7 @@ close-to = ["https://rollingedition.com/concepts/search-and-recommendation/citat
 id = "citation-rate"
 term = "citation rate"
 context = "retrieval-augmented-generation"
-definition = "The citation rate is the share of all citations in answered items that are supported."
+definition = "In this book, the citation rate is the share of all the citations in a system's answers that name a section listed as supporting the right answer. It says nothing about claims that carry no citation."
 section = "citation-accuracy"
 example = "citation-accuracy-counts"
 
@@ -1216,7 +1216,7 @@ contrasts-with = ["item-rate"]
 id = "item-rate"
 term = "item rate"
 context = "retrieval-augmented-generation"
-definition = "The item rate counts an answered item once if at least one of its citations is supported, over all answered items, so one good citation carries the item."
+definition = "The item rate, in this book, is the share of answered questions with at least one citation to a section listed as supporting the right answer, so one good citation is enough for the question to count."
 section = "citation-accuracy"
 example = "citation-accuracy-counts"
 
@@ -1227,7 +1227,7 @@ computed-from = ["llm-evaluation/supported"]
 id = "judged-correct-rate"
 term = "judged-correct rate"
 context = "llm-evaluation"
-definition = "The judged-correct rate is the pass rate for version-dependent items alone, so a version miss shows on its own line, and a team can see whether a change to retrieval moved it."
+definition = "In this book, the judged-correct rate is a model judge's pass rate on one group of test questions only: those whose right answer depends on the product version."
 section = "version-correctness"
 example = "version-correct-answers"
 
@@ -1239,7 +1239,7 @@ computed-from = ["version-dependent-item"]
 id = "outcome"
 term = "outcome"
 context = "llm-evaluation"
-definition = "Outcome is whether a reply passed."
+definition = "An outcome is the result recorded for one case in an evaluation or experiment, such as whether an answer passed its checks. It is what gets counted and compared, as opposed to the traits of the case that might explain it."
 section = "outcome-and-path"
 
 [concepts.relations]
@@ -1250,14 +1250,14 @@ contrasts-with = ["path"]
 id = "path"
 term = "path"
 context = "llm-evaluation"
-definition = "Path is what the steps before the reply reached."
+definition = "A path, in evaluating an agent, is the sequence of steps it took before its final reply, such as searches and tool calls. It's scored apart from the reply, because a right answer can come from a wrong route."
 section = "outcome-and-path"
 
 [[concepts]]
 id = "retrieval-path-count"
 term = "retrieval-path count"
 context = "retrieval-augmented-generation"
-definition = "The retrieval-path count asks one question of each item: is a supporting section of the asked version in the top k?"
+definition = "In this book, the retrieval-path count is the number of test questions for which the top search results include a section that supports the answer, from the version the question is about."
 section = "retrieval-quality"
 
 [concepts.relations]
@@ -1291,7 +1291,7 @@ id = "guard"
 term = "guard"
 aliases = ["retrieval-score guard", "decline guard"]
 context = "retrieval-augmented-generation"
-definition = "A guard reads the best-matching section's score and declines when it falls below a threshold."
+definition = "A guard is a check before or after a model that can stop a reply. A retrieval-score guard, for example, declines a question when even the best search result scores below a set threshold."
 section = "a-guard"
 example = "tune-guard-dev"
 
@@ -1309,7 +1309,7 @@ section = "outside-this-book"
 id = "gate"
 term = "gate"
 context = "llm-evaluation"
-definition = "A gate is a rule that stops a change from merging."
+definition = "A gate is an automated check that a change must pass before it can merge or be released. If the check fails, the change is blocked until someone fixes it or approves an exception."
 section = "a-gate-that-respects-the-interval"
 example = "gate-real-drop"
 
@@ -1323,7 +1323,7 @@ same-as = ["https://rollingedition.com/concepts/data-governance/gate", "https://
 id = "upper-bound"
 term = "upper bound"
 context = "llm-evaluation"
-definition = "The upper bound is the most favourable reading the interval allows for the candidate"
+definition = "The upper bound of a confidence interval is its highest value. For the difference between a new version and an old one, where a higher score is better, it's the most favourable result for the new version that still fits the data reasonably well. If even that is a drop, there's good evidence that the new version is worse."
 section = "a-gate-that-respects-the-interval"
 example = "gate-real-drop"
 
@@ -1334,7 +1334,7 @@ part-of = ["artificial-intelligence/interval"]
 id = "naive-gate"
 term = "naive gate"
 context = "llm-evaluation"
-definition = "A naive gate would fail whenever the point estimate of the difference is below minus the threshold"
+definition = "A naive gate is a release check that blocks a change whenever its measured score drops by more than a set amount, ignoring chance. With a small test set it can block harmless changes and pass bad ones."
 section = "a-gate-that-respects-the-interval"
 
 [concepts.relations]
@@ -1344,7 +1344,7 @@ contrasts-with = ["gate"]
 id = "weak-pass"
 term = "weak pass"
 context = "llm-evaluation"
-definition = "A pass with a wide interval is a weak pass"
+definition = "In this book, a weak pass is a change that gets through a release gate with a wide confidence interval. The test didn't prove a large drop, but it was so imprecise that a real one could have gone unseen."
 section = "a-gate-that-respects-the-interval"
 
 [concepts.relations]
@@ -1354,7 +1354,7 @@ measured-from = ["artificial-intelligence/interval"]
 id = "flip-rate"
 term = "flip rate"
 context = "llm-evaluation"
-definition = "the flip rate, the share of items that flip"
+definition = "The flip rate is the share of test items whose verdict changes, from pass to fail or the reverse, across a fixed number of repeated runs with nothing about the system changed. The higher it is, the more a score from a single run depends on chance."
 section = "flaky-cases"
 
 [concepts.relations]
@@ -1364,13 +1364,13 @@ computed-from = ["flip"]
 id = "task"
 term = "task"
 context = "evaluation-frameworks"
-definition = "a task is the recipe for an evaluation, made minimally of a dataset, a solver and a scorer"
+definition = "A task, in the Inspect evaluation framework, is the definition of one evaluation: a dataset of test items, a solver that produces the model's answers and a scorer that grades them."
 section = "running-it-as-a-framework-task"
 
 [[concepts]]
 id = "example-environment"
 term = "example environment"
-definition = "the book keeps one example environment: one set of files that every chapter's examples import, pinned to the same versions, so the replay model, the checks and the gate are the same code in every chapter."
+definition = "In this book, the example environment is the one set of files, with pinned package versions, that the code examples in every chapter share."
 section = "running-it-as-a-framework-task"
 
 [concepts.relations]

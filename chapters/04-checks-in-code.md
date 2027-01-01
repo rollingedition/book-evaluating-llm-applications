@@ -12,7 +12,7 @@ A team that writes checks only for the marks it can see reports a clean run and 
 
 ## What a code check can see {#what-a-code-check-can-see}
 
-A code check reads the reply's text and data the run already holds: the item's own data, which holds its reference answer and the list of sections that support it, the sections the prompt gave, and the docs' section IDs. It gives the same answer on every run, and it costs nothing to run again on a new batch of replies. Those are its strengths. Its limit is that it reads form and membership, never meaning. It can tell whether a reply has a citation, whether the cited ID was in the prompt, and whether the reply is exactly the decline sentence. It can't tell whether the cited section says what the answer says.
+A code check is an evaluation test written as ordinary code, such as a match against a known answer or a test that a cited source exists. It's cheap and gives the same verdict every time, unlike a model acting as judge. It reads the reply's text and data the run already holds: the item's own data, which holds its reference answer and the list of sections that support it, the sections the prompt gave, and the docs' section IDs. Running it again on a new batch of replies costs nothing. Those are its strengths. Its limit is that it reads form and membership, never meaning. It can tell whether a reply has a citation, whether the cited ID was in the prompt, and whether the reply is exactly the decline sentence. It can't tell whether the cited section says what the answer says.
 
 Here is chapter 2's list of modes, each with what a code check can see of it.
 
@@ -30,7 +30,15 @@ A program can also do a judge's work when the rule it applies can be written dow
 
 ## Format checks {#format-checks}
 
-The format check asks whether a reply has the shape the prompt asks for, before anyone reads what it says. The function `format_problems` in `lib/contract.py` returns a sorted list of fixed names, one for each defect it finds. There are five. `empty` is a reply with no text. `declined-with-text` is a reply that contains the decline sentence along with other text. `no-citation` is an answer that cites nothing. [`unknown-section`](#citations-in-code) is a citation to a section the prompt didn't give. `answered-declined-expected` is an answer to an item that has to be declined. A second function, `order_problems`, reads the order of a reply's lines and returns two names: `citation-first`, for a reply whose first line opens with a citation, and `stray-line`, for a line that ends no sentence once its citations are taken out.
+The format check asks whether a reply has the shape the prompt asks for, before anyone reads what it says. The function `format_problems` in `lib/contract.py` returns a sorted list of fixed names, one for each defect it finds. There are five:
+
+- `empty` is this book's label for a model reply that contains no text at all.
+- `declined-with-text` is this book's label for a reply that contains the agreed sentence for declining a question but also adds other text.
+- `no-citation` is this book's label for an answer that cites no source.
+- [`unknown-section`](#citations-in-code) is a citation to a section the prompt didn't give.
+- `answered-declined-expected` is this book's label for a reply that gives an answer to a test question the assistant should have declined.
+
+A second function, `order_problems`, reads the order of a reply's lines and returns two names, `citation-first` and `stray-line`, which the second model's replies show below.
 
 The format check reads the reply, the list of sections the prompt gave, and whether the item is unanswerable. The order check reads only the reply's lines. Neither reads what the answer says, so a correct answer and a wrong one with the same shape pass alike.
 
@@ -44,7 +52,9 @@ The baseline has no format problem on the dev items, {{out:format-problems-basel
 
 The unfiltered variant answers q-0018 and q-0039, which are unanswerable, so `answered-declined-expected` counts them: {{out:format-problems-variants:unfiltered answered-declined-expected}}. The second model's replies carry more problems. Their no-citation count is {{out:format-problems-variants:second-model no-citation}}.
 
-The order check flags the second model's reply to q-0030. That reply opens with its citation, so it is `citation-first`: {{out:format-problems-variants:second-model citation-first}}. Its first line also holds a fragment of a heading, which is a `stray-line`. A reply whose last line ends no sentence gets that name too, and one of the two is q-0007, whose text is cut off in the middle of a repeated sentence: {{out:format-problems-variants:second-model stray-line}}.
+The order check flags the second model's reply to q-0030. `citation-first` is this book's label for a format fault: a reply whose first line opens with a citation instead of putting it after the sentence it supports. That reply opens with its citation, so it gets the label: {{out:format-problems-variants:second-model citation-first}}.
+
+`stray-line` is this book's label for a reply with a line that doesn't end in a finished sentence once its citations are removed. The q-0030 reply gets this label too, because its first line holds a fragment of a heading. So does the reply to q-0007, whose text is cut off in the middle of a repeated sentence: {{out:format-problems-variants:second-model stray-line}}.
 
 The format check passes that q-0030 reply. `format_problems` counts citations and doesn't read where they fall, so a reply can cite only sections the prompt gave and still have its parts out of order. That gap is what the order check is for. The example also runs one fixture reply for each name, and it stops if a name does not fire, so each zero above means the check looked and found nothing.
 
@@ -56,7 +66,14 @@ A check that never fires on the baseline still earns its place, because it costs
 
 [Chapter 1](measure-before-you-change#citations-in-code) wrote the first citation check: every ID a reply cites must be one the prompt gave. That check says whether a citation is inside the prompt. It doesn't say whether the citation is the right one for the item. This section asks two more questions of each cited ID. Does it exist in the docs for the version the item asks about? And is it a section the item lists as supporting the answer?
 
-`citation_outcome` gives each cited ID one of four outcomes. `supported` means the ID is on the item's list for the asked version. `unlisted` means a section of the asked version that the item doesn't list. `wrong-version` means a section that exists in another version only. `missing` means no version has a section with the cited ID. Two rules apply to all four. A reply carries IDs and not versions, so an ID that appears in two versions can't be wrong-version, and it's judged against the version asked. And `unlisted` is never called wrong. The item's list was written by hand, and a section it doesn't list may still support the answer.
+`citation_outcome` gives each cited ID one of four outcomes:
+
+- `supported` is this book's label for a citation that points to a section of the right version that the test question lists as supporting its answer. It rests on the section's ID alone, so it doesn't show that the section backs the sentence citing it.
+- `unlisted` is this book's label for a citation that points to a real section of the right version, but not one that the test question lists as supporting its answer.
+- `wrong-version` marks a wrong-version citation. A wrong-version citation is a citation to a passage that exists only in a different version of the documentation from the one the question is about. The source is real, but it may not hold for the reader's version.
+- `missing` is this book's label for a citation to a section that doesn't exist in any version of the documentation.
+
+Two rules apply to all four. A reply carries IDs and not versions, so an ID that appears in two versions can't be wrong-version, and it's judged against the version asked. And `unlisted` is never called wrong. The item's list was written by hand, and a section it doesn't list may still support the answer.
 
 The check runs over the dev items for three recordings: the baseline; the unfiltered variant, which uses the same prompt but retrieves from every version and shows the versions to the model; and prompt-b, chapter 1's quote-first prompt P2 ([two prompts](measure-before-you-change#two-prompts)), which asks the model to quote first the sentence its answer relies on and cites on each line. Its {{out:check-citation-support:prompt-b citations on dev items}} citations come from the same items, so its shares are per citation. Each recording's citations are sorted the same way.
 
@@ -86,11 +103,11 @@ A `supported` outcome means only that the ID is on the list. A listed section ca
 
 Most string checks in this book use one of two comparisons. An exact match asks whether two strings are equal, and it suits any text that is fixed. [Chapter 1](measure-before-you-change#declines-in-code)'s decline check is one. A reply counts as a decline only when its whole text equals the decline sentence, which is what the `declined` field of a parsed reply holds. A section ID, a flag name and a file name are fixed in the same way. An exact match gives a yes or a no, and it never returns a near miss.
 
-A fuzzy match scores how alike two strings are. Python's standard library difflib does this. Its `SequenceMatcher` class gives the score as `ratio()`, which the documentation defines as twice the number of matching elements divided by the total number of elements in both sequences. Three things about that score matter for a check.
+A fuzzy match scores how alike two strings are. Python's standard library can do this. `ratio()` is a method of `SequenceMatcher`, in Python's difflib module, that scores how similar two sequences are, from 0 to 1. The score is twice the number of matching elements divided by the total number of elements in both. Three things about that score matter for a check.
 
 - It depends on argument order. The documentation warns that the result of a `ratio()` call may depend on the order of the arguments, so a check has to pass the reference in the same position every time. On the long pair in the example, the score is {{out:fuzzy-match:long answer, ratio}} with the reference first and {{out:fuzzy-match:long answer, ratio with the reply first}} with the reply first.
 - It counts matches, not meaning. A one-letter typo in a flag scores {{out:fuzzy-match:flag, ratio}} against the right flag, although the flag is wrong. A reply can keep a high score while its one wrong fact changes.
-- It can skip parts of long strings. For sequences of 200 items or more, the documentation treats an item as junk when its repeats make up more than one per cent of the sequence, unless `autojunk` is turned off. For strings, the items are characters, so a reply of 200 characters or more can be affected. The heuristic is built from the second argument, which is the reply when the reference goes first. On the long pair, the default score is {{out:fuzzy-match:long answer, ratio}}, and with `autojunk=False` it is {{out:fuzzy-match:long answer, ratio with autojunk off}}.
+- It can skip parts of long strings. `autojunk` is a setting of Python's `difflib.SequenceMatcher`, which compares two sequences. It's on by default. When the second sequence has 200 items or more, it ignores any item whose repeats make up over 1 per cent of that sequence, which is faster but can hide real matches. For strings, the items are characters, and the second sequence is the reply when the reference goes first, so a reply of 200 characters or more can be affected. On the long pair, the default score is {{out:fuzzy-match:long answer, ratio}}, and with `autojunk=False` it is {{out:fuzzy-match:long answer, ratio with autojunk off}}.
 
 [Example: fuzzy-match](../examples/fuzzy-match.py)
 
@@ -106,7 +123,7 @@ Papineni and colleagues proposed BLEU in 2002 as a quick and inexpensive way to 
 
 Lin defined ROUGE-N as an n-gram recall: the share of the reference's word runs that the candidate covers ([Lin, 2004](https://aclanthology.org/W04-1013.pdf)). That paper is about summaries. A separate study tested metrics borrowed from machine translation on dialogue responses, not on documentation answers. It found they correlate very weakly with human judgement on a general chat data set, and not at all on a technical one, the Ubuntu help data ([Liu and colleagues, 2016](https://arxiv.org/pdf/1603.08023)). That is one study of one task. Sablefile's answers are technical, so the result is a warning, not a measurement of this assistant.
 
-Three questions about sablefile 2.0 show the problem most plainly. Each has a written reference answer, a wrong answer that copies most of the reference's words, and a right answer that says the same thing in few of them. The answers are written for this example, not taken from a recording, so they show that the failure can happen, not how often. The BLEU-style score takes clipped 1- to 4-gram precision, its geometric mean and a brevity penalty. ROUGE-1 F1 counts the single words a candidate shares with its reference, as an F1. Both formulas are written out in the example's code. No BLEU or ROUGE package is pinned in this book, and the example reports F1, the harmonic mean of recall and precision, not the recall Lin defined.
+Three questions about sablefile 2.0 show the problem most plainly. Each has a written reference answer, a wrong answer that copies most of the reference's words, and a right answer that says the same thing in few of them. The answers are written for this example, not taken from a recording, so they show that the failure can happen, not how often. The BLEU-style score takes clipped 1- to 4-gram precision, its geometric mean and a brevity penalty. ROUGE-1 F1 is a score for generated text, such as a summary, based on the single words it shares with a reference text. It balances the share of the reference's words found against the share of the output's words that match. Both formulas are written out in the example's code. No BLEU or ROUGE package is pinned in this book, and the example reports F1, the harmonic mean of recall and precision, not the recall Lin defined.
 
 [Example: overlap-misleads](../examples/overlap-misleads.py)
 
