@@ -66,7 +66,7 @@ The check candidate is that a reply to an item whose reference names a supportin
 
 ## Wrong-version answers {#wrong-version-answers}
 
-A wrong-version answer gives another version's behaviour for the version the question asks about, and it can be fluent and cited while being wrong. In q-0029 the baseline says yes, `sync --apply` creates a missing folder in 1.0, and cites the section on creating folders. The note on the reply says that is the 2.0 behaviour, and that 1.0 has no `--apply` flag at all.
+A wrong-version answer is a reply that describes how a different version of a product behaves, not the version the question is about. It can read well and cite a real source, and still be wrong for the person who asked. In q-0029 the baseline says yes, `sync --apply` creates a missing folder in 1.0, and cites the section on creating folders. The note on the reply says that is the 2.0 behaviour, and that 1.0 has no `--apply` flag at all.
 
 The unfiltered variant does this more often. In q-0021 it says yes to whether `check` gives a nonzero exit status for drift in 1.0, where the baseline and the second-model variant both answer that it does not. The note says the unfiltered reply gave the 2.0 rule for a 1.0 question. Its context holds every version, so the 2.0 rule sits beside the 1.0 one.
 
