@@ -59,7 +59,7 @@ The held-out figures are reported for completeness. The false refusal rate for `
 
 ## A guard on recorded replies {#a-guard}
 
-The guard rests on a plain idea. BM25 scores each section by the words it shares with the question. When the docs have nothing on a question, the best-matching section should share few words with it, so its score should be low. A guard reads the best-matching section's score and declines when it falls below a threshold. The idea is a hypothesis, and it can fail. A question may share many words with a section that doesn't answer it, and the sweep below is the test.
+A guard is a check before or after a model that can stop a reply. A retrieval-score guard, for example, declines a question when even the best search result scores below a set threshold. That is the guard this chapter tests, and it rests on a plain idea. BM25 scores each section by the words it shares with the question. When the docs have nothing on a question, the best-matching section should share few words with it, so its score should be low. The idea is a hypothesis, and it can fail. A question may share many words with a section that doesn't answer it, and the sweep below is the test.
 
 The guard can be measured without running the model again. Retrieval is deterministic: the same question gives the same top sections and the same scores each time. So the top score for every item can be computed from the index, and the guard becomes a rule applied to replies that have already been recorded. Its grid and rule are constants in `lib/guard.py`. The guard only turns answers into declines. It can never undo a decline, so it can lower false answers and can only raise false refusals.
 
