@@ -14,7 +14,7 @@ The chapter takes three limits in turn, and the first is position. Position, or 
 
 The second limit is length. Length bias, or verbosity bias, is a judge's tendency to score a longer reply higher even when it says nothing more. It can be tested by padding a reply without adding content and seeing whether the score rises. This book has no padded replies, so it runs a simpler test: whether the pass rate rises with the length of the reply.
 
-The third is self-preference: whether the judge favours answers written by its own model over answers of equal quality. The book can test the first two on its own recordings, because the recordings hold what the tests need: every human-rated pair judged in both orders, and every reply with a length that can be counted. It cannot test the third, and the section on it says why. The last section turns the three limits into rules a reader can apply, each tied to a count.
+The third limit is self-preference. Self-preference is the tendency of a language model that grades answers to favour those it wrote itself over others of equal quality. The book can test the first two on its own recordings, because the recordings hold what the tests need: every human-rated pair judged in both orders, and every reply with a length that can be counted. It cannot test the third, and the section on it says why. The last section turns the three limits into rules a reader can apply, each tied to a count.
 
 ## Position {#position}
 

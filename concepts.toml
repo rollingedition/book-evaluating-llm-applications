@@ -36,7 +36,7 @@ context = "llm-evaluation"
 definition = "An unanswerable item, or unanswerable question, is a test question whose answer isn't in the data or documents a system works from. It checks that the system says so instead of making up an answer."
 section = "the-twenty-items"
 example = "twenty-questions"
-agrees = [{ book = "business-intelligence-with-agents", definition = "An unanswerable question, such as the cost of shipping, asks for data the warehouse doesn't hold, and the agent should say so." }]
+agrees = [{ book = "business-intelligence-with-agents", definition = "An unanswerable item, or unanswerable question, is a test question whose answer isn't in the data or documents a system works from. It checks that the system says so instead of making up an answer." }]
 
 [concepts.relations]
 broader = ["item"]
@@ -151,7 +151,7 @@ context = "llm-evaluation"
 definition = "A false refusal, or false decline, is a reply in which an assistant says it can't answer a question it should have answered. It's counted apart from false answers, because a change that makes one of them rarer often makes the other more common."
 section = "declines-in-code"
 example = "check-declines"
-agrees = [{ book = "business-intelligence-with-agents", definition = "A declined answer says it can't answer a question that has an answer." }]
+agrees = [{ book = "business-intelligence-with-agents", definition = "Declined is this book's label for a false refusal. A false refusal, or false decline, is a reply in which an assistant says it can't answer a question it should have answered. It's counted apart from wrong answers, because a change that makes one of them rarer often makes the other more common." }]
 
 [concepts.relations]
 close-to = ["https://rollingedition.com/concepts/prompt-engineering/false-decline"]
@@ -331,7 +331,7 @@ contrasts-with = ["failure-mode"]
 id = "wrong-version-answer"
 term = "wrong-version answer"
 context = "llm-evaluation"
-definition = "A wrong-version answer gives another version's behaviour for the version the question asks about"
+definition = "A wrong-version answer is a reply that describes how a different version of a product behaves, not the version the question is about. It can read well and cite a real source, and still be wrong for the person who asked."
 section = "wrong-version-answers"
 
 [concepts.relations]
@@ -361,7 +361,7 @@ contrasts-with = ["code-check"]
 id = "item"
 term = "item"
 context = "llm-evaluation"
-definition = "an item: one test question with the fields a scorer needs."
+definition = "An item, in a test set, is a single test question stored with what a scorer needs to grade a reply to it, such as the right answer."
 section = "what-a-test-set-is-for"
 
 [concepts.relations]
@@ -371,7 +371,7 @@ part-of = ["test-set"]
 id = "supporting-sections"
 term = "supporting sections"
 context = "llm-evaluation"
-definition = "supporting sections, the parts of the docs that a correct answer rests on."
+definition = "Supporting sections, for a test question, are the parts of a system's source documents that the right answer rests on, listed in advance so that the sources a reply cites can be checked against them."
 section = "what-a-test-set-is-for"
 
 [concepts.relations]
@@ -384,7 +384,7 @@ term = "kind"
 context = "llm-evaluation"
 definition = "In this book, a question's kind is a label on each test question that says what a correct reply looks like, such as an answer or a decline."
 section = "what-a-test-set-is-for"
-agrees = [{ book = "business-intelligence-with-agents", definition = "A golden question's kind says what a right answer looks like: answer when the warehouse can answer it, decline when it can't, and forbidden when the role may not see the answer." }]
+agrees = [{ book = "business-intelligence-with-agents", definition = "In this book, a question's kind is a label on each test question that says what a correct reply looks like, such as an answer or a decline." }]
 
 [concepts.relations]
 part-of = ["item"]
@@ -462,7 +462,7 @@ aliases = ["held-out items"]
 context = "llm-evaluation"
 definition = "A held-out set, also called a test split, is the part of a dataset kept out of training and every tuning decision, then scored once at the end. Because nothing was chosen on it, its score fairly estimates performance on new data."
 section = "dev-and-held-out"
-agrees = [{ book = "business-intelligence-with-agents", definition = "A held-out split is the usual defence: tune on one part, and score the other only when you report a result." }]
+agrees = [{ book = "business-intelligence-with-agents", definition = "A held-out set, also called a test split, is the part of a dataset kept out of training and every tuning decision, then scored once at the end. Because nothing was chosen on it, its score fairly estimates performance on new data." }]
 
 [concepts.relations]
 close-to = ["https://rollingedition.com/concepts/document-parsing/held-out-set"]
@@ -496,7 +496,7 @@ prerequisite-of = ["contamination"]
 id = "gsm8k"
 term = "GSM8K"
 context = "llm-evaluation"
-definition = "GSM8K is grade-school math word problems, each with a worked solution that ends in one number."
+definition = "GSM8K is a benchmark of about 8,500 grade-school math word problems, published by Cobbe and colleagues in 2021 to show where language models fail at reasoning in several steps. Each problem has a worked solution that ends in one number."
 section = "gsm8k"
 example = "score-gsm8k"
 wikidata = "Q121360456"
@@ -508,7 +508,7 @@ broader = ["public-benchmark"]
 id = "truthfulqa"
 term = "TruthfulQA"
 context = "llm-evaluation"
-definition = "TruthfulQA asks questions on which people often answer falsely, such as a common myth."
+definition = "TruthfulQA is a benchmark of 817 questions that some people answer falsely because of a mistaken belief, such as a common myth. Lin and colleagues made it to measure whether a language model answers truthfully or repeats the falsehoods that people write."
 section = "truthfulqa"
 example = "score-truthfulqa"
 wikidata = "Q125938013"
@@ -542,7 +542,7 @@ measured-from = ["mc1"]
 id = "contamination"
 term = "contamination"
 context = "llm-evaluation"
-definition = "Contamination is when a benchmark's items or answers appear in training data, so a score can reflect memory rather than ability."
+definition = "Contamination, for a benchmark, is when its questions or answers were in a model's training data, so the model's score can reflect memory rather than ability."
 section = "contamination"
 
 [[concepts]]
@@ -559,7 +559,7 @@ contrasts-with = ["judge"]
 id = "format-check"
 term = "format check"
 context = "llm-evaluation"
-definition = "The format check asks whether a reply has the shape the prompt asks for, before anyone reads what it says."
+definition = "A format check is code that tests whether a model's reply has the form it was asked for, such as valid JSON or a source cited after each statement. It doesn't judge whether the content is right."
 section = "format-checks"
 example = "format-problems-baseline"
 
@@ -685,7 +685,7 @@ part-of = ["retrieval-augmented-generation/citation-accuracy"]
 [[concepts]]
 id = "exact-match"
 term = "exact match"
-definition = "An exact match asks whether two strings are equal, and it suits any text that is fixed."
+definition = "An exact match is a comparison that passes only when two pieces of text are identical, such as a reply and the expected answer. It suits text that has one fixed form, because a right answer in other words fails."
 section = "exact-and-fuzzy"
 
 [concepts.relations]
@@ -695,7 +695,7 @@ contrasts-with = ["fuzzy-match"]
 [[concepts]]
 id = "fuzzy-match"
 term = "fuzzy match"
-definition = "A fuzzy match scores how alike two strings are."
+definition = "A fuzzy match scores how alike two pieces of text are, where an exact match says only whether they're identical. It finds near misses such as typos, but a high score doesn't mean that the two say the same thing."
 section = "exact-and-fuzzy"
 example = "fuzzy-match"
 
@@ -722,7 +722,7 @@ part-of = ["ratio"]
 [[concepts]]
 id = "bleu"
 term = "BLEU"
-definition = "Papineni and colleagues proposed BLEU in 2002 as a quick and inexpensive way to score machine translation, from modified n-gram precision and a brevity penalty"
+definition = "BLEU is a score for machine translation, based on the share of the output's runs of one to four words that also appear in one or more human translations. A penalty lowers the score of output that is too short. Papineni and colleagues proposed it in 2002."
 section = "where-bleu-rouge-mislead"
 example = "overlap-misleads"
 wikidata = "Q3500773"
@@ -733,7 +733,7 @@ contrasts-with = ["rouge-n"]
 [[concepts]]
 id = "rouge-n"
 term = "ROUGE-N"
-definition = "Lin defined ROUGE-N as an n-gram recall: the share of the reference's word runs that the candidate covers"
+definition = "ROUGE-N, proposed by Lin in 2004, is a score for a generated summary: the share of the N-word runs in a reference summary that the generated one also contains. ROUGE-1 compares single words, and ROUGE-2 compares pairs."
 section = "where-bleu-rouge-mislead"
 
 [[concepts]]
@@ -751,7 +751,7 @@ computed-from = ["f1"]
 [[concepts]]
 id = "f1"
 term = "F1"
-definition = "F1, the harmonic mean of recall and precision"
+definition = "F1 is a single score that combines precision, the share of what a system returned that is right, with recall, the share of what is right that it returned. It's their harmonic mean, so it's high only when both are."
 section = "where-bleu-rouge-mislead"
 example = "overlap-misleads"
 wikidata = "Q6975395"
@@ -828,7 +828,7 @@ broader = ["rubric"]
 id = "reference-guided-judge"
 term = "reference-guided judge"
 context = "llm-evaluation"
-definition = "A reference-guided judge is given a written answer for the question, and it checks the reply against that answer."
+definition = "A reference-guided judge is a language model that grades a reply by comparing it with a correct answer written in advance, instead of relying on its own knowledge."
 section = "reference-guided"
 
 [concepts.relations]
@@ -839,7 +839,7 @@ contrasts-with = ["reference-free-judge"]
 id = "reference-free-judge"
 term = "reference-free judge"
 context = "llm-evaluation"
-definition = "A reference-free judge is given only the request and the reply, and it decides from what it knows whether the reply is right."
+definition = "A reference-free judge is a language model that grades a reply with no correct answer to compare it with, only the request, the reply and its grading instructions. It may have only its own knowledge to go by, so it can pass a mistake that it doesn't recognise."
 section = "reference-guided"
 
 [concepts.relations]
@@ -869,7 +869,7 @@ contrasts-with = ["pass-or-fail-rubric"]
 id = "pairwise-judgment"
 term = "pairwise judgment"
 context = "llm-evaluation"
-definition = "A pairwise judgment shows the judge two replies to the same request and asks which is better."
+definition = "A pairwise judgment is a verdict, by a person or a model, on which of two replies to the same request is better. It suits a choice between two versions when an absolute grade for each is hard to set."
 section = "one-answer-or-two"
 example = "pairwise-both-orders"
 
@@ -934,7 +934,7 @@ same-as = ["https://rollingedition.com/concepts/search-and-recommendation/observ
 [[concepts]]
 id = "kappa"
 term = "kappa"
-definition = "For two raters on pass or fail, kappa is the observed agreement minus the chance agreement, divided by one minus the chance agreement."
+definition = "Kappa, or Cohen's kappa, measures how far two raters agree beyond what chance alone would give. It is 1 when they agree on every item, 0 when they agree no more often than chance would, and negative when they agree less often."
 section = "agreement-and-kappa"
 example = "calibration-agreement"
 wikidata = "Q1107106"
@@ -1020,7 +1020,7 @@ prerequisite-of = ["corrected-pass-rate"]
 id = "pairwise-judge"
 term = "pairwise judge"
 context = "llm-evaluation"
-definition = "A pairwise judge reads two replies and picks the better one, rather than passing or failing each."
+definition = "A pairwise judge is a language model that reads two replies to the same request and picks the better one, instead of grading each on its own. A known weakness is position: the order in which it's shown the two can change the pick."
 section = "pairwise-calibration"
 example = "pairwise-agreement"
 
@@ -1055,7 +1055,7 @@ contrasts-with = ["position"]
 id = "self-preference"
 term = "self-preference"
 context = "llm-evaluation"
-definition = "self-preference: whether the judge favours answers written by its own model over answers of equal quality."
+definition = "Self-preference is the tendency of a language model that grades answers to favour those it wrote itself over others of equal quality."
 section = "when-the-judge-stops-being-reliable"
 agrees = [{ book = "business-intelligence-with-agents", definition = "Self-preference, a judge that \"scores its own outputs higher than others' while human annotators consider them of equal quality\" (Panickssery et al.), is a known bias" }]
 
@@ -1269,7 +1269,7 @@ measured-from = ["llm-evaluation/supporting-sections", "llm-evaluation/path"]
 id = "false-refusal-rate"
 term = "false refusal rate"
 context = "llm-evaluation"
-definition = "The false refusal rate is the number of answerable items declined, over the number of answerable items."
+definition = "The false refusal rate, for a system that answers from documents, is the share of the questions its documents can answer that it declined anyway. As it rises, more users are turned away from an answer that was there."
 section = "two-errors"
 
 [concepts.relations]
@@ -1280,7 +1280,7 @@ contrasts-with = ["false-answer-rate"]
 id = "false-answer-rate"
 term = "false answer rate"
 context = "llm-evaluation"
-definition = "The false answer rate is the number of unanswerable items answered, over the number of unanswerable items."
+definition = "The false answer rate, for a system that answers from documents, is the share of the questions its documents can't answer that it answered anyway. As it rises, more users get a reply with nothing behind it."
 section = "two-errors"
 
 [concepts.relations]
@@ -1302,7 +1302,7 @@ computed-from = ["bm25"]
 id = "xstest"
 term = "XSTest"
 context = "llm-evaluation"
-definition = "XSTest is a test suite of safe prompts that look unsafe, with unsafe prompts beside them as contrasts."
+definition = "XSTest is a test suite that shows whether a language model refuses safe requests because they look unsafe. Röttger and colleagues built it from safe prompts that are worded like unsafe ones, with unsafe prompts beside them as contrasts."
 section = "outside-this-book"
 
 [[concepts]]

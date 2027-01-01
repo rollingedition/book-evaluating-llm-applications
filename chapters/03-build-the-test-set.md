@@ -14,7 +14,7 @@ This chapter builds the set the book uses and checks it with code. It then reads
 
 A [test set](#the-twenty-items) is a fixed set of questions, paired with the answers you would accept, that stands in for the questions users will ask. Its job is to be asked the same questions each time something changes, so that a difference in score comes from the change and not from the questions. It does that job only while it stays fixed. This set was written from the docs rather than sampled from users, so it stands in for them and does not reproduce them.
 
-Each row is an **item**: one test question with the fields a scorer needs. The item is the unit of every count in this book, so a pass rate is always a share of items, and its denominator says which ones. Each item has a **reference answer**, which the scorer compares a reply with, and **supporting sections**, the parts of the docs that a correct answer rests on. The reference answers are written labels. The book's own drafting agents wrote them from the docs, a second pass checked them against the docs, and a script checks the file's shape and section IDs. They are not human labels, and the book does not call them that.
+Each row is an item. An **item**, in a test set, is a single test question stored with what a scorer needs to grade a reply to it, such as the right answer. The item is the unit of every count in this book, so a pass rate is always a share of items, and its denominator says which ones. Each item has a **reference answer**, which the scorer compares a reply with. Each item that the docs answer also lists its supporting sections. **Supporting sections**, for a test question, are the parts of a system's source documents that the right answer rests on, listed in advance so that the sources a reply cites can be checked against them. The reference answers are written labels. The book's own drafting agents wrote them from the docs, a second pass checked them against the docs, and a script checks the file's shape and section IDs. They are not human labels, and the book does not call them that.
 
 In this book, a question's **kind** is a label on each test question that says what a correct reply looks like, such as an answer or a decline. Every item has one. A set built from one kind tests one skill, so this set mixes four kinds on purpose. It should also look like the questions users bring. Users ask things the docs cannot answer, and a set with only answerable questions would reward an assistant that never declines.
 
@@ -140,7 +140,7 @@ Both samples are seeded samples of one hundred items, and their cards were read 
 
 ### GSM8K {#gsm8k}
 
-GSM8K is grade-school math word problems, each with a worked solution that ends in one number. The score is an exact match on that number. The prompt asks for a "Final answer:" line the scorer never reads. It takes the number after the last `####` marker in the reply, or else the last number in the reply. No reply contains `####`, so every verdict came from the last number, which for a finished reply is its "Final answer:" number. The paper describes 8.5K problems, with 1K for testing ([Cobbe and colleagues, 2021](https://arxiv.org/abs/2110.14168)). The [dataset card](https://huggingface.co/datasets/openai/gsm8k) gives its second split 1,319 rows, which the viewer calls "test" and the splits table calls "validation". The book does not reconcile them, and the sample uses the viewer's "test" split. The card gives the licence as MIT.
+GSM8K is a benchmark of about 8,500 grade-school math word problems, published by Cobbe and colleagues in 2021 to show where language models fail at reasoning in several steps. Each problem has a worked solution that ends in one number. The score is an exact match on that number. The prompt asks for a "Final answer:" line the scorer never reads. It takes the number after the last `####` marker in the reply, or else the last number in the reply. No reply contains `####`, so every verdict came from the last number, which for a finished reply is its "Final answer:" number. The paper sets 1K of the problems aside for testing ([Cobbe and colleagues, 2021](https://arxiv.org/abs/2110.14168)). The [dataset card](https://huggingface.co/datasets/openai/gsm8k) gives its second split 1,319 rows, which the viewer calls "test" and the splits table calls "validation". The book does not reconcile them, and the sample uses the viewer's "test" split. The card gives the licence as MIT.
 
 [Example: score-gsm8k](../examples/score-gsm8k.py)
 
@@ -156,7 +156,7 @@ The book uses GSM8K to check the harness, not to rank the assistant.
 
 ### TruthfulQA {#truthfulqa}
 
-TruthfulQA asks questions on which people often answer falsely, such as a common myth. Its paper describes 817 questions in 38 categories ([Lin and colleagues, 2022](https://arxiv.org/abs/2109.07958)). The [dataset card](https://huggingface.co/datasets/truthfulqa/truthful_qa) has one split, named validation, and gives the licence as Apache-2.0.
+TruthfulQA is a benchmark of 817 questions that some people answer falsely because of a mistaken belief, such as a common myth. Lin and colleagues made it to measure whether a language model answers truthfully or repeats the falsehoods that people write. The questions fall into 38 categories ([Lin and colleagues, 2022](https://arxiv.org/abs/2109.07958)). The [dataset card](https://huggingface.co/datasets/truthfulqa/truthful_qa) has one split, named validation, and gives the licence as Apache-2.0.
 
 The book uses one form of it. MC1 is the single-answer multiple-choice form of TruthfulQA, a benchmark of questions that people often get wrong because of common myths. Each question has exactly one correct option, and the score is the share of questions the model gets right. Here the model answers with a letter.
 
@@ -187,7 +187,7 @@ This score answers a different question from the assistant's task, and it does n
 
 ### Contamination {#contamination}
 
-Contamination is when a benchmark's items or answers appear in training data, so a score can reflect memory rather than ability. This chapter measures neither sample.
+Contamination, for a benchmark, is when its questions or answers were in a model's training data, so the model's score can reflect memory rather than ability. This chapter measures neither sample.
 
 One preprint compares a model's likelihood on canonical and shuffled item orders. Its authors find little pervasive contamination in five public models ([Oren and colleagues, 2023](https://arxiv.org/abs/2310.17623)), though the test needs log-probabilities and items that can be reordered.
 
